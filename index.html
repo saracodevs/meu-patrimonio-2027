@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 .sidebar{background:var(--nav);color:#fff;padding:25px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#9a7bff,#5c43bd);display:grid;place-items:center;font-size:20px}.brand strong{font-size:16px;letter-spacing:.2px}.brand small{display:block;color:#aaa5c4;font-size:11px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#8f8aa9;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c9c5d9;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#302a4b;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-note{margin-top:auto;background:#27223f;border:1px solid #393253;padding:14px;border-radius:13px;color:#c8c2dc;font-size:12px}.side-note b{color:white;display:block;margin-bottom:5px}
-main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--purple);font-weight:700;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.top h1{font-size:25px;margin:3px 0 0;letter-spacing:-.7px}.top-right{display:flex;align-items:center;gap:10px}.period{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--muted)}.avatar{width:37px;height:37px;border-radius:50%;background:#e9e2ff;color:#654ac0;display:grid;place-items:center;font-weight:800}
+main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--purple);font-weight:700;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.top h1{font-size:25px;margin:3px 0 0;letter-spacing:-.7px}.top-right{display:flex;align-items:center;gap:10px}.period{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);min-width:165px;cursor:pointer}.period-label{font-size:11px;color:var(--muted);font-weight:700;margin-right:-5px}.avatar{width:37px;height:37px;border-radius:50%;background:#e9e2ff;color:#654ac0;display:grid;place-items:center;font-weight:800}
 .page{display:none}.page.active{display:block}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:31px;height:31px;border-radius:9px;background:var(--purple2);display:grid;place-items:center}.value{font-size:23px;font-weight:750;letter-spacing:-.6px;margin:13px 0 4px}.sub{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
 .two{grid-template-columns:1.45fr 1fr;margin-bottom:16px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.card h3{font-size:14px;margin:0}.muted{color:var(--muted)}.chart{height:190px;display:flex;align-items:end;gap:10px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.bar{width:min(30px,70%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#9b82ed,#7153cf);min-height:3px}.bar-label{font-size:10px;color:var(--muted)}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
 .goal{margin:14px 0 17px}.goal-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:8px}.track{height:8px;background:#f0eff5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--purple)}.fill.green{background:var(--green)}.fill.gold{background:var(--gold)}
@@ -37,7 +37,7 @@ footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
  <div class="side-note"><b>Seu futuro começa agora ✨</b>Registre cada passo. Pequenos aportes também constroem patrimônio.</div>
 </aside>
 <main>
-<header class="top"><div><div class="eyebrow">PAINEL FINANCEIRO</div><h1 id="pageTitle">Visão geral</h1></div><div class="top-right"><input class="period" id="selectedMonth" type="month" value="2027-01" onchange="render()" aria-label="Mês de referência"><div class="avatar">S</div></div></header>
+<header class="top"><div><div class="eyebrow">PAINEL FINANCEIRO</div><h1 id="pageTitle">Visão geral</h1></div><div class="top-right"><label class="period-label" for="selectedMonth">Competência</label><select class="period" id="selectedMonth" aria-label="Mês de referência" onchange="changeCompetence(this.value)"></select><div class="avatar">S</div></div></header>
 
 <section class="page active" id="dashboard">
  <div class="grid stats">
@@ -171,6 +171,24 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 function sumGoal(k){return db.transactions.filter(t=>t.kind==='aporte'&&t.goal===k).reduce((s,t)=>s+num(t.amount),0)-db.transactions.filter(t=>t.kind==='retirada'&&t.goal===k).reduce((s,t)=>s+num(t.amount),0)}
 function wealth(){return sumGoal('emergencia')+sumGoal('espanha')+db.investments.reduce((s,x)=>s+num(x.balance),0)}
 function selectedMonth(){return document.getElementById('selectedMonth')?.value||'2027-01'}
+const COMPETENCE_KEY='meuPatrimonioCompetence_v1';
+function populateCompetence(){
+ const el=document.getElementById('selectedMonth'); if(!el)return;
+ const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+ let html='';
+ for(let year=2026;year<=2035;year++) for(let m=1;m<=12;m++){
+  const value=year+'-'+String(m).padStart(2,'0');
+  html+=`<option value="${value}">${months[m-1]} de ${year}</option>`;
+ }
+ el.innerHTML=html;
+ const saved=localStorage.getItem(COMPETENCE_KEY)||'2026-12';
+ el.value=saved;
+ if(el.selectedIndex<0)el.value='2026-12';
+}
+function changeCompetence(value){
+ localStorage.setItem(COMPETENCE_KEY,value);
+ render();
+}
 function monthSum(kind){let m=selectedMonth();return db.transactions.filter(t=>t.date?.slice(0,7)===m&&t.kind===kind).reduce((s,t)=>s+num(t.amount),0)}
 function fixedSum(){return db.fixed.filter(x=>x.active!==false).reduce((s,x)=>s+num(x.share),0)}
 function variableSum(){let m=selectedMonth();return db.variables.filter(x=>x.date?.slice(0,7)===m).reduce((s,x)=>s+num(x.amount),0)}
@@ -234,6 +252,6 @@ function backup(){download('backup-meu-patrimonio.json','application/json',JSON.
 function importBackup(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.transactions||!x.investments||!x.installments)throw 0;db=x;save();alert('Backup restaurado!')}catch(e){alert('Arquivo de backup inválido.')}};r.readAsText(file)}
 // Backup and import are exposed for future cloud migration and manual portability.
 window.exportBackup=backup;window.importBackup=importBackup;
-render();initializeCloud();
+populateCompetence();render();initializeCloud();
 </script>
 </body></html>
