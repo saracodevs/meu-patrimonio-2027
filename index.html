@@ -17,7 +17,8 @@ main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;justif
 .table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:570px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td strong{font-size:12px}.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#f0eff6;color:#67647a}.tag.green{background:#e6f6ef;color:#16845f}.tag.red{background:#fff0f1;color:#c54c5a}
 .actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.toolbar h2{font-size:17px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#9c87e5;box-shadow:0 0 0 3px #7655d91a}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#17142d80;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.dialog{background:white;width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:17px;padding:22px;box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.dialog-head h2{font-size:18px;margin:0}.close{border:0;background:#f1eff6;border-radius:8px;padding:6px 10px}.empty{text-align:center;color:var(--muted);padding:30px 10px}.pill{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:9px;color:var(--muted);font-size:12px}
 footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
-@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(min-width:1001px){.stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1000px){.stats,.stats.five{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media(max-width:700px){.period{display:block;max-width:145px;padding:7px;font-size:11px}.app{display:block}.sidebar{position:sticky;top:0;z-index:3;padding:10px 12px;gap:10px}.brand{padding:0 5px}.brand small,.nav-label,.side-note{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{font-size:14px}.top{align-items:flex-start}.top h1{font-size:21px}.top-right{gap:6px;flex-wrap:wrap;justify-content:flex-end}.period{display:block;min-width:132px;max-width:150px;padding:8px 7px;font-size:12px}.period-label{font-size:10px;margin-right:0}main{padding:19px 13px 35px}.stats{gap:9px}.card{padding:14px}.value{font-size:19px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -46,14 +47,15 @@ footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
   <div class="card"><div class="stat-top">Fundo Espanha <span class="stat-icon">✈</span></div><div class="value" id="spainValue">R$ 0,00</div><div class="sub">Seu projeto de mudança</div></div>
   <div class="card"><div class="stat-top">Saldo do mês <span class="stat-icon">▣</span></div><div class="value" id="monthBalance">R$ 0,00</div><div class="sub">Receitas menos despesas lançadas</div></div>
  </div>
- <div class="grid stats" style="margin-top:0">
+ <div class="grid stats five" style="margin-top:0">
+  <div class="card"><div class="stat-top">Receitas do mês <span class="stat-icon">↗</span></div><div class="value positive" id="dashRevenue">R$ 0,00</div><div class="sub">Entradas na competência selecionada</div></div>
   <div class="card"><div class="stat-top">Despesas fixas (sua parte)</div><div class="value" id="dashFixed">R$ 0,00</div><div class="sub">Contas recorrentes do mês</div></div>
   <div class="card"><div class="stat-top">Despesas variáveis</div><div class="value" id="dashVariable">R$ 0,00</div><div class="sub">Gastos registrados no mês</div></div>
   <div class="card"><div class="stat-top">Parcelamentos (sua parte)</div><div class="value" id="dashInstallments">R$ 0,00</div><div class="sub">Compromissos ativos no mês</div></div>
   <div class="card"><div class="stat-top">Total comprometido</div><div class="value" id="dashCommitted">R$ 0,00</div><div class="sub">Fixas + variáveis + parcelas</div></div>
  </div>
  <div class="grid two">
-  <div class="card"><div class="card-head"><h3>Movimentação mensal</h3><span class="muted" style="font-size:11px">Ano 2027</span></div><div class="chart" id="monthlyChart"></div><div class="legend"><span><i class="dot" style="background:#7655d9"></i>Receitas</span><span><i class="dot" style="background:#d9d5e7"></i>Despesas</span></div></div>
+  <div class="card"><div class="card-head"><h3>Movimentação mensal</h3><span class="muted" id="chartYear" style="font-size:11px">Ano 2026</span></div><div class="chart" id="monthlyChart"></div><div class="legend"><span><i class="dot" style="background:#7655d9"></i>Receitas</span><span><i class="dot" style="background:#d9d5e7"></i>Despesas</span></div></div>
   <div class="card"><div class="card-head"><h3>Metas financeiras</h3><span class="muted" style="font-size:11px">Progresso</span></div>
    <div class="goal"><div class="goal-line"><b>Reserva de emergência</b><span id="emergencyPct">0%</span></div><div class="track"><div class="fill green" id="emergencyBar" style="width:0%"></div></div><div class="sub" style="margin-top:6px" id="emergencyGoalText">R$ 0,00 de R$ 4.500,00</div></div>
    <div class="goal"><div class="goal-line"><b>Fundo Espanha</b><span id="spainPct">0%</span></div><div class="track"><div class="fill gold" id="spainBar" style="width:0%"></div></div><div class="sub" style="margin-top:6px">Meta configurável na seção Reservas e metas</div></div>
@@ -196,8 +198,9 @@ function installmentSum(){let m=selectedMonth();return db.installments.filter(x=
 function isFixedPaid(x){return db.fixedPayments.some(p=>p.month===selectedMonth()&&p.fixedId===x.id)}
 
 function render(){let e=sumGoal('emergencia'),s=sumGoal('espanha'),targetE=num(db.goals.emergencia)||4500,targetS=num(db.goals.espanha);
- document.getElementById('totalWealth').textContent=brl(wealth());document.getElementById('emergencyValue').textContent=brl(e);document.getElementById('spainValue').textContent=brl(s);const fixed=fixedSum(),variable=variableSum(),parts=installmentSum(),committed=fixed+variable+parts;
- document.getElementById('monthBalance').textContent=brl(monthSum('receita')-monthSum('despesa')-committed);
+ document.getElementById('totalWealth').textContent=brl(wealth());document.getElementById('emergencyValue').textContent=brl(e);document.getElementById('spainValue').textContent=brl(s);const revenue=monthSum('receita'), transactionExpenses=monthSum('despesa'), fixed=fixedSum(),variable=variableSum(),parts=installmentSum(),committed=fixed+variable+parts;
+ document.getElementById('dashRevenue').textContent=brl(revenue);
+ document.getElementById('monthBalance').textContent=brl(revenue-transactionExpenses-committed);
  document.getElementById('dashFixed').textContent=brl(fixed);document.getElementById('dashVariable').textContent=brl(variable);document.getElementById('dashInstallments').textContent=brl(parts);document.getElementById('dashCommitted').textContent=brl(committed);
  const ep=Math.min(100,e/targetE*100),sp=targetS?Math.min(100,s/targetS*100):0;
  document.getElementById('emergencyPct').textContent=ep.toFixed(1).replace('.',',')+'%';document.getElementById('emergencyBar').style.width=ep+'%';document.getElementById('emergencyGoalText').textContent=brl(e)+' de '+brl(targetE);
@@ -209,7 +212,16 @@ function typeName(k){return ({receita:'Receita',despesa:'Despesa',aporte:'Aporte
 function renderTransactions(){let rows=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date));let filter=document.getElementById('filterType')?.value||'all';let list=rows.filter(t=>filter==='all'||t.kind===filter);
  let html=list.map(t=>`<tr><td><strong>${esc(t.description)}</strong></td><td>${esc(t.category||'—')}</td><td>${fmtDate(t.date)}</td><td><span class="tag ${t.kind==='receita'||t.kind==='aporte'?'green':t.kind==='despesa'?'red':''}">${typeName(t.kind)}</span></td><td>${brl(t.amount)}</td><td><button class="btn danger small" onclick="removeItem('transactions','${t.id}')">Excluir</button></td></tr>`).join('');
  document.getElementById('transactionRows').innerHTML=html||'<tr><td colspan="6" class="empty">Nenhum lançamento ainda. Comece registrando uma receita, despesa ou aporte.</td></tr>';
- document.getElementById('recentRows').innerHTML=rows.slice(0,5).map(t=>`<tr><td><strong>${esc(t.description)}</strong></td><td>${esc(t.category||'—')}</td><td>${fmtDate(t.date)}</td><td>${typeName(t.kind)}</td><td>${brl(t.amount)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Seus lançamentos aparecerão aqui.</td></tr>';
+ let m=selectedMonth();
+ let recent=[
+  ...db.transactions.filter(t=>t.date?.slice(0,7)===m).map(t=>({...t,source:'transaction'})),
+  ...db.variables.filter(x=>x.date?.slice(0,7)===m).map(x=>({...x,kind:'despesa',source:'variable'}))
+ ].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ document.getElementById('recentRows').innerHTML=recent.slice(0,5).map(t=>{
+  const label=t.source==='variable'?'Despesa variável':typeName(t.kind);
+  const cls=(t.kind==='receita'||t.kind==='aporte')?'green':t.kind==='despesa'?'red':'';
+  return `<tr><td><strong>${esc(t.description)}</strong></td><td>${esc(t.category||'—')}</td><td>${fmtDate(t.date)}</td><td><span class="tag ${cls}">${label}</span></td><td>${brl(t.amount)}</td></tr>`;
+ }).join('')||'<tr><td colspan="5" class="empty">Nenhum lançamento nesta competência.</td></tr>';
 }
 function renderInvestments(){let total=db.investments.reduce((s,x)=>s+num(x.balance),0),contrib=db.investments.reduce((s,x)=>s+num(x.contributed),0);document.getElementById('investedTotal').textContent=brl(total);document.getElementById('investedContrib').textContent=brl(contrib);document.getElementById('investedGain').textContent=brl(total-contrib);document.getElementById('investmentCount').textContent=db.investments.length;
  document.getElementById('investmentRows').innerHTML=db.investments.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.institution)}</td><td>${esc(x.type)}</td><td>${brl(x.contributed)}</td><td>${brl(x.balance)}</td><td><button class="btn danger small" onclick="removeItem('investments','${x.id}')">Excluir</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Cadastre seus produtos financeiros para acompanhar a carteira.</td></tr>'}
@@ -228,7 +240,44 @@ function renderVariables(){
 }
 function exportVariableCSV(){let rows=[['Data','Descrição','Categoria','Valor','Pagamento'],...db.variables.filter(x=>x.date?.slice(0,7)===selectedMonth()).map(x=>[x.date,x.description,x.category,x.amount,x.payment])];let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\\n');download('despesas-variaveis-'+selectedMonth()+'.csv','text/csv;charset=utf-8',csv)}
 function renderInstallments(){document.getElementById('installmentRows').innerHTML=db.installments.map(x=>{let start=x.startMonth||selectedMonth(),[yy,mm]=start.split('-').map(Number),d=new Date(yy,mm-1+num(x.remaining),1);return `<tr><td><strong>${esc(x.name)}</strong><br><span class="sub">${esc(x.note||'')}</span></td><td>${brl(x.monthly)}</td><td>${x.remaining}</td><td>${brl(x.share)}</td><td>${d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</td><td><button class="btn danger small" onclick="removeItem('installments','${x.id}')">Excluir</button></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Nenhum parcelamento cadastrado.</td></tr>'}
-function renderChart(){let labels=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'],max=1,year=selectedMonth().slice(0,4);let vals=labels.map((l,i)=>{let m=year+'-'+String(i+1).padStart(2,'0');let r=db.transactions.filter(t=>t.date?.slice(0,7)===m&&t.kind==='receita').reduce((s,t)=>s+num(t.amount),0);let d=db.transactions.filter(t=>t.date?.slice(0,7)===m&&t.kind==='despesa').reduce((s,t)=>s+num(t.amount),0);max=Math.max(max,r,d);return {l,r,d}});document.getElementById('monthlyChart').innerHTML=vals.map(v=>`<div class="bar-wrap"><div style="display:flex;align-items:end;gap:3px;height:100%;width:100%;justify-content:center"><div class="bar" title="Receitas ${brl(v.r)}" style="height:${v.r/max*100}%;background:linear-gradient(#9b82ed,#7153cf)"></div><div class="bar" title="Despesas ${brl(v.d)}" style="height:${v.d/max*100}%;background:#d9d5e7"></div></div><span class="bar-label">${v.l}</span></div>`).join('')}
+function renderChart(){
+ const labels=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ let max=1;
+ const year=selectedMonth().slice(0,4);
+ document.getElementById('chartYear').textContent='Ano '+year;
+ const vals=labels.map((label,i)=>{
+  const month=year+'-'+String(i+1).padStart(2,'0');
+  const revenue=db.transactions
+   .filter(t=>t.date?.slice(0,7)===month&&t.kind==='receita')
+   .reduce((sum,t)=>sum+num(t.amount),0);
+  const transactionExpenses=db.transactions
+   .filter(t=>t.date?.slice(0,7)===month&&t.kind==='despesa')
+   .reduce((sum,t)=>sum+num(t.amount),0);
+  const variableExpenses=db.variables
+   .filter(x=>x.date?.slice(0,7)===month)
+   .reduce((sum,x)=>sum+num(x.amount),0);
+  const fixedExpenses=db.fixed
+   .filter(x=>x.active!==false)
+   .reduce((sum,x)=>sum+num(x.share),0);
+  const installmentExpenses=db.installments.filter(x=>{
+   const startMonth=x.startMonth||'2027-01';
+   const diff=(Number(month.slice(0,4))-Number(startMonth.slice(0,4)))*12
+    +Number(month.slice(5,7))-Number(startMonth.slice(5,7));
+   return diff>=0&&diff<num(x.remaining);
+  }).reduce((sum,x)=>sum+num(x.share),0);
+  const expenses=transactionExpenses+variableExpenses+fixedExpenses+installmentExpenses;
+  max=Math.max(max,revenue,expenses);
+  return {label,revenue,expenses};
+ });
+ document.getElementById('monthlyChart').innerHTML=vals.map(v=>`
+  <div class="bar-wrap">
+   <div style="display:flex;align-items:end;gap:3px;height:100%;width:100%;justify-content:center">
+    <div class="bar" title="Receitas ${brl(v.revenue)}" style="height:${v.revenue/max*100}%;background:linear-gradient(#9b82ed,#7153cf)"></div>
+    <div class="bar" title="Despesas ${brl(v.expenses)}" style="height:${v.expenses/max*100}%;background:#d9d5e7"></div>
+   </div>
+   <span class="bar-label">${v.label}</span>
+  </div>`).join('');
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function fmtDate(d){if(!d)return'—';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
 function removeItem(bucket,id){if(confirm('Excluir este registro?')){db[bucket]=db[bucket].filter(x=>x.id!==id);save()}}
