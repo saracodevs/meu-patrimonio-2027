@@ -170,11 +170,13 @@ footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
 
 <script>
 const KEY='meuPatrimonio2027_v1', CONFIG_KEY='meuPatrimonioSupabaseConfig_v1';
-let db=load(), supabaseClient=null, currentUser=null, cloudReady=false;
 const CARD_CONFIG=[['Nubank',23,2],['Inter',1,7],['Havan',29,10],['ViaCred',8,15],['Renner',29,10],['PicPay',1,5],['Santander',2,15],['Mercado Pago',29,4]];
 const BUDGETS={'Transporte':300,'Custos pessoais':500,'Lazer':250,'Saúde':300,'Compras':300,'Farmácia':200,'Luz':150,'Mercado':1000,'Aluguel':1700,'Internet':269.80,'Gás':150,'Streaming':64.78,'Seguros':129.70,'Celular':90,'Investimento':600,'Reserva e Imprevistos':200,'Academia':90,'Faculdade':412.30};
+const num=v=>Math.max(0,Number(v)||0);
+let db, supabaseClient=null, currentUser=null, cloudReady=false;
 function emptyDB(){return {transactions:[],investments:[],installments:[],fixed:[],variables:[],fixedPayments:[],cardPayments:[],thirdPayments:[],budgets:{...BUDGETS},goals:{emergencia:15000,espanha:50000}}}
 function load(){try{let x=JSON.parse(localStorage.getItem(KEY))||{};x.fixed=(x.fixed||[]).map(f=>({...f,share:num(f.amount)}));x.installments=(x.installments||[]).map(i=>({...i,share:num(i.monthly)}));return {...emptyDB(),...x,goals:{...emptyDB().goals,...(x.goals||{}),emergencia:15000},budgets:{...BUDGETS,...(x.budgets||{})},fixed:x.fixed||[],variables:x.variables||[],fixedPayments:x.fixedPayments||[],cardPayments:x.cardPayments||[],thirdPayments:x.thirdPayments||[]}}catch(e){return emptyDB()}}
+db=load();
 function localSave(){localStorage.setItem(KEY,JSON.stringify(db))}
 function setAuthMessage(msg,bad=false){let el=document.getElementById('authMessage');if(el){el.textContent=msg;el.style.color=bad?'#c43d52':'#7655d9'}}
 function showAuth(show=true){document.getElementById('authGate').style.display=show?'flex':'none'}
@@ -188,7 +190,6 @@ document.getElementById('connectBtn').addEventListener('click',connectProject);
 document.getElementById('loginBtn').addEventListener('click',()=>authenticate('login'));
 document.getElementById('signupBtn').addEventListener('click',()=>authenticate('signup'));
 const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const num=v=>Math.max(0,Number(v)||0);
 const dateNow=()=>new Date().toISOString().slice(0,10);
 function navigate(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=({dashboard:'Visão geral',lancamentos:'Lançamentos',fixas:'Despesas fixas',variaveis:'Despesas variáveis',metas:'Reservas e metas',investimentos:'Investimentos',parcelamentos:'Parcelamentos',cartoes:'Cartões e faturas',terceiros:'Contas de terceiros',orcamento:'Orçamento por categoria'})[page];}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
