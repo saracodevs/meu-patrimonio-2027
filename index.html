@@ -75,7 +75,6 @@ footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
 <header class="top"><div><div class="eyebrow">PAINEL FINANCEIRO</div><h1 id="pageTitle">Visão geral</h1></div><div class="top-right"><label class="period-label" for="selectedMonth">Competência</label><select class="period" id="selectedMonth" aria-label="Mês de referência" onchange="changeCompetence(this.value)"></select><div class="avatar">S</div></div></header>
 
 <section class="page active" id="dashboard">
- <div class="toolbar" style="margin-bottom:10px"><h2>Visão geral</h2></div>
  <div id="juliusCard" class="card" style="margin-bottom:16px;padding:10px 16px;background:linear-gradient(110deg,#fff,#f1edff)"><div style="display:flex;align-items:center;gap:12px"><img id="juliusSticker" src="assets/julius-pensativo.png" alt="Fiscal Julius" style="width:64px;height:64px;object-fit:contain"><div style="flex:1;min-width:0"><div><strong>Fiscal Julius</strong> <span class="tag">Fiscalização financeira</span></div><div id="juliusMessage" style="font-size:13px;margin-top:4px">Vamos acompanhar as contas e os objetivos!</div></div></div></div>
  <div class="grid stats">
   <div class="card"><div class="stat-top">Patrimônio registrado <span class="stat-icon">◈</span></div><div class="value" id="totalWealth">R$ 0,00</div><div class="sub">Reservas + investimentos</div></div>
@@ -105,7 +104,7 @@ footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
   </div>
  </div>
  <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Gastos por categoria</h3><button class="btn ghost small" onclick="navigate('orcamento')">Ver orçamento completo</button></div><div id="dashboardBudgetChart" class="grid" style="gap:10px"></div></div>
-  <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Gastos por cartão</h3><button class="btn ghost small" onclick="navigate('cartoes')">Ver faturas completas</button></div><div id="dashboardCardChart" class="grid" style="gap:10px"></div></div>
+  <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Gastos por cartão</h3><div class="actions"><label class="muted" for="dashboardCardSelect">Cartão</label><select id="dashboardCardSelect" class="pill" onchange="renderDashboardCardChart()"></select><button class="btn ghost small" onclick="navigate('cartoes')">Ver faturas completas</button></div></div><div id="dashboardCardChart" class="grid" style="gap:10px"></div></div>
  <div class="card"><div class="card-head"><h3>Últimos lançamentos</h3><button class="btn small" onclick="openModal('transaction')">+ Novo lançamento</button></div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Tipo</th><th>Valor</th><th>Observações</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
 </section>
 
@@ -374,13 +373,28 @@ function billMonthLabel(m){let [y,mo]=m.split('-').map(Number);return new Date(y
 function monthDiff(a,b){let [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return (by-ay)*12+bm-am}
 function cardBillRows(){let m=selectedMonth(),out=[];CARD_CONFIG.forEach(([name,close,due])=>{let total=0;const add=(date,amount,card)=>{if(card===name&&date?.slice(0,7)===m)total+=num(amount)};db.variables.forEach(x=>add(x.date,x.amount,x.card));db.fixed.forEach(x=>{if(x.active!==false)add(m+'-'+String(x.dueDay||1).padStart(2,'0'),x.amount,x.card)});db.transactions.filter(x=>x.kind==='despesa').forEach(x=>add(x.date,x.amount,x.card));db.installments.forEach(x=>{if(x.card===name){let start=x.firstMonth||x.startMonth||m,totalParts=Math.floor(num(x.totalInstallments||x.remaining)),diff=monthDiff(start,m);if(diff>=0&&diff<totalParts)total+=num(x.monthly)}});if(total>0||db.cardPayments.some(x=>x.card===name&&x.month===m))out.push({name,close,due,total,paid:db.cardPayments.some(x=>x.card===name&&x.month===m)})});return out}
 function toggleCardPaid(card){let m=selectedMonth(),i=db.cardPayments.findIndex(x=>x.card===card&&x.month===m),mark=i<0;if(i>=0)db.cardPayments.splice(i,1);else db.cardPayments.push({card,month:m,paidAt:dateNow()});if(mark){[...db.variables,...db.transactions.filter(x=>x.kind==='despesa')].forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===m&&!x.person){x.paid=true;x.paidAt=dateNow()}})}else{[...db.variables,...db.transactions.filter(x=>x.kind==='despesa')].forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===m&&!x.person){x.paid=false;x.paidAt=null}})}save()}
+function cardTotalForMonth(card,month){
+ let total=0;
+ db.variables.forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===month)total+=num(x.amount)});
+ db.transactions.filter(x=>x.kind==='despesa').forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===month)total+=num(x.amount)});
+ db.fixed.forEach(x=>{if(x.active!==false&&x.card===card)total+=num(x.amount)});
+ db.installments.forEach(x=>{if(x.card===card){let start=x.firstMonth||x.startMonth||month,diff=monthDiff(start,month),parts=Math.floor(num(x.totalInstallments||x.remaining));if(diff>=0&&diff<parts)total+=num(x.monthly)}});
+ return total;
+}
+function monthLabelShort(month){let [y,m]=month.split('-').map(Number);return ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][m-1]+'/'+String(y).slice(-2)}
 function renderDashboardCardChart(){
- let rows=cardBillRows().filter(x=>x.total>0).sort((a,b)=>b.total-a.total),el=document.getElementById('dashboardCardChart');if(!el)return;
- if(!rows.length){el.innerHTML='<div class="empty">Ainda não há compras no crédito vinculadas a cartões nesta competência.</div>';return}
- let max=Math.max(1,...rows.map(x=>x.total)),w=620,h=190,left=34,right=16,top=16,bottom=38,step=rows.length>1?(w-left-right)/(rows.length-1):0;
- let pts=rows.map((x,i)=>`${left+i*step},${top+(1-x.total/max)*(h-top-bottom)}`).join(' ');
- let dots=rows.map((x,i)=>`<circle cx="${left+i*step}" cy="${top+(1-x.total/max)*(h-top-bottom)}" r="4" fill="#197da0"><title>${esc(x.name)}: ${brl(x.total)}</title></circle><text x="${left+i*step}" y="${h-12}" font-size="10" text-anchor="middle" fill="#65747b">${esc(x.name)}</text>`).join('');
- el.innerHTML=`<div class="sub">Gasto por cartão na competência selecionada</div><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Gastos por cartão em linha"><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" stroke="#d9e0e3"/><polyline points="${pts}" fill="none" stroke="#197da0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg><div class="sub">${rows.map(x=>`${esc(x.name)}: ${brl(x.total)} · ${x.paid?'Fatura paga':'Fatura pendente'}`).join(' &nbsp; | &nbsp; ')}</div>`;
+ let select=document.getElementById('dashboardCardSelect'),el=document.getElementById('dashboardCardChart');if(!el||!select)return;
+ let names=CARD_CONFIG.map(x=>x[0]),current=select.value;
+ select.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ if(names.includes(current))select.value=current;else select.value=names[0]||'';
+ let card=select.value;if(!card){el.innerHTML='<div class="empty">Cadastre um cartão para visualizar os gastos.</div>';return}
+ let end=selectedMonth(),months=[];
+ for(let i=11;i>=0;i--){let [yy,mm]=end.split('-').map(Number),d=new Date(yy,mm-1-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+ let values=months.map(m=>cardTotalForMonth(card,m)),max=Math.max(1,...values),w=760,h=245,left=42,right=18,top=18,bottom=44,step=(w-left-right)/(months.length-1),y=v=>top+(1-v/max)*(h-top-bottom);
+ let points=values.map((v,i)=>`${left+i*step},${y(v)}`).join(' ');
+ let dots=values.map((v,i)=>`<circle cx="${left+i*step}" cy="${y(v)}" r="4" fill="#197da0"><title>${months[i]}: ${brl(v)}</title></circle><text x="${left+i*step}" y="${h-14}" font-size="10" text-anchor="middle" fill="#65747b">${monthLabelShort(months[i])}</text>`).join('');
+ let total=values.reduce((a,b)=>a+b,0),avg=total/12,last=values[11];
+ el.innerHTML=`<div class="grid three" style="margin-bottom:8px"><div><div class="stat-top">Gasto na competência</div><strong>${brl(last)}</strong></div><div><div class="stat-top">Total dos últimos 12 meses</div><strong>${brl(total)}</strong></div><div><div class="stat-top">Média mensal</div><strong>${brl(avg)}</strong></div></div><div class="sub">Histórico de ${esc(card)} · 12 meses até ${esc(end)}</div><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Gastos mensais do cartão ${esc(card)} nos últimos 12 meses"><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" stroke="#d9e0e3"/><polyline points="${points}" fill="none" stroke="#197da0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
 }
 function renderDashboardBudgetChart(){
  let el=document.getElementById('dashboardBudgetChart');if(!el)return;
