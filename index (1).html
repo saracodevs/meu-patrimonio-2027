@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155d73">
+<title>Meu Patrimônio | 2027</title>
+<style>
+:root{--bg:#f5f6fa;--panel:#fff;--ink:#202033;--muted:#77788d;--line:#e8e8f0;--purple:#7655d9;--purple2:#eee9ff;--green:#15966b;--red:#d85b68;--gold:#d39b38;--nav:#19162e;--shadow:0 8px 28px #2620440b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:var(--nav);color:#fff;padding:25px 16px;display:flex;flex-direction:column;gap:26px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#9a7bff,#5c43bd);display:grid;place-items:center;font-size:20px}.brand strong{font-size:16px;letter-spacing:.2px}.brand small{display:block;color:#aaa5c4;font-size:11px}.nav-label{font-size:10px;letter-spacing:1.5px;color:#8f8aa9;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c9c5d9;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#302a4b;color:#fff}.nav .ico{width:19px;height:19px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 19px;font-size:16px}.nav .ico svg{width:18px;height:18px;display:block}.side-note{margin-top:auto;background:#27223f;border:1px solid #393253;padding:14px;border-radius:13px;color:#c8c2dc;font-size:12px}.side-note b{color:white;display:block;margin-bottom:5px}
+main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.eyebrow{color:var(--purple);font-weight:700;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.top h1{font-size:25px;margin:3px 0 0;letter-spacing:-.7px}.top-right{display:flex;align-items:center;gap:10px}.period{background:white;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);min-width:165px;cursor:pointer}.period-label{font-size:11px;color:var(--muted);font-weight:700;margin-right:-5px}.avatar{width:37px;height:37px;border-radius:50%;background:#e9e2ff;color:#654ac0;display:grid;place-items:center;font-weight:800}
+.page{display:none}.page.active{display:block}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:31px;height:31px;border-radius:9px;background:var(--purple2);display:grid;place-items:center}.value{font-size:23px;font-weight:750;letter-spacing:-.6px;margin:13px 0 4px}.sub{font-size:11px;color:var(--muted)}.positive{color:var(--green)}.negative{color:var(--red)}
+.two{grid-template-columns:1.45fr 1fr;margin-bottom:16px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.card h3{font-size:14px;margin:0}.muted{color:var(--muted)}.chart{height:190px;display:flex;align-items:end;gap:10px;padding:15px 5px 0;border-bottom:1px solid var(--line)}.bar-wrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}.bar{width:min(30px,70%);border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#9b82ed,#7153cf);min-height:3px}.bar-label{font-size:10px;color:var(--muted)}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted);margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.goal{margin:14px 0 17px}.goal-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:8px}.track{height:8px;background:#f0eff5;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--purple)}.fill.green{background:var(--green)}.fill.gold{background:var(--gold)}
+.btn{border:0;border-radius:9px;background:var(--purple);color:white;padding:10px 14px;font-weight:650}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#f0edfa;color:#6048b4}.btn.ghost{background:white;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#fff0f1;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:570px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{color:var(--muted);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td strong{font-size:12px}.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#f0eff6;color:#67647a}.tag.green{background:#e6f6ef;color:#16845f}.tag.red{background:#fff0f1;color:#c54c5a}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.toolbar h2{font-size:17px;margin:0}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#9c87e5;box-shadow:0 0 0 3px #7655d91a}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#17142d80;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.open{display:flex}.dialog{background:white;width:min(540px,100%);max-height:90vh;overflow:auto;border-radius:17px;padding:22px;box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.dialog-head h2{font-size:18px;margin:0}.close{border:0;background:#f1eff6;border-radius:8px;padding:6px 10px}.empty{text-align:center;color:var(--muted);padding:30px 10px}.pill{border:1px solid var(--line);background:#fff;padding:7px 10px;border-radius:9px;color:var(--muted);font-size:12px}
+footer{color:var(--muted);font-size:11px;margin-top:22px;text-align:center}
+@media(min-width:1001px){.stats.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1000px){.stats,.stats.five{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:700px){.nav{scrollbar-width:thin}.period{display:block;max-width:145px;padding:7px;font-size:11px}.app{display:block}.sidebar{position:sticky;top:0;z-index:3;padding:10px 12px;gap:10px}.brand{padding:0 5px}.brand small,.nav-label,.side-note{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{font-size:14px}.top{align-items:flex-start}.top h1{font-size:21px}.top-right{gap:6px;flex-wrap:wrap;justify-content:flex-end}.period{display:block;min-width:132px;max-width:150px;padding:8px 7px;font-size:12px}.period-label{font-size:10px;margin-right:0}main{padding:19px 13px 35px}.stats{gap:9px}.card{padding:14px}.value{font-size:19px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}}
+
+/* Tema Fiscal Julius: azul-petróleo, azul vivo, verde-claro e vermelho suave */
+:root{
+ --bg:#eef3f5;--panel:#ffffff;--ink:#1d2b32;--muted:#657780;--line:#d8e3e7;
+ --purple:#197da0;--purple2:#e0f1f6;--green:#23845c;--red:#bd4f4f;--gold:#c18b32;
+ --nav:#155d73;--shadow:0 8px 25px #173e4b12;
+}
+.sidebar{background:linear-gradient(180deg,#155d73 0%,#104b60 100%)}
+.logo{background:linear-gradient(135deg,#f2d18b,#d99a38);color:#17495a}
+.nav button.active,.nav button:hover{background:#287f99;color:#fff}
+.side-note{background:#1d7189;border-color:#39869a;color:#e5f1f4}
+.side-note b{color:#fff}
+.eyebrow{color:#197da0}
+.avatar{background:#dceef3;color:#155d73}
+.stat-icon{background:#e0f1f6}
+.bar{background:linear-gradient(180deg,#40a2bd,#176b89)}
+.fill{background:#197da0}
+.btn{background:#197da0}
+.btn.secondary{background:#e0f1f6;color:#155d73}
+.btn.ghost{background:#fff;border-color:#cddde2}
+.btn.danger{background:#fff0ed;color:#bd4f4f}
+.field input:focus,.field select:focus{border-color:#3a9ab4;box-shadow:0 0 0 3px #197da01a}
+.tag{background:#edf2f3;color:#52666e}
+.tag.green{background:#e4f4eb;color:#23764f}
+.tag.red{background:#fff0ed;color:#b44c4c}
+.track{background:#e8eef0}
+.fill.gold{background:#c18b32}
+
+
+/* Gráficos da visão geral: comparação clara e indicação explícita do limite */
+.dash-metric{padding:2px 0 7px}.dash-metric-value{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}.dash-track{height:12px;background:#e8eef0;border-radius:20px;overflow:hidden;position:relative}.dash-fill{height:100%;border-radius:20px;min-width:2px;transition:width .25s ease}.budget-track{background:linear-gradient(90deg,#e8eef0 0%,#e8eef0 49.8%,#dfe6e8 49.8%,#dfe6e8 50.2%,#e8eef0 50.2%)}.budget-marker{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#31464e;opacity:.65;pointer-events:none}.dash-foot{font-size:10px;color:var(--muted);margin-top:5px}@media(max-width:600px){.goal-line{align-items:flex-start;flex-direction:column}.dash-metric-value{justify-content:flex-start}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✦</div><div><strong>Meu Patrimônio</strong><small>FINANÇAS PESSOAIS · 2027</small></div></div>
+ <div><div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">▦</span> Visão geral</button>
+  <button data-page="lancamentos"><span class="ico">↔</span> Lançamentos</button>
+  <button data-page="fixas"><span class="ico">▣</span> Despesas fixas</button>
+  <button data-page="variaveis"><span class="ico">🛍</span> Despesas variáveis</button>
+  <button data-page="metas"><span class="ico">◎</span> Reservas e metas</button>
+  <button data-page="investimentos"><span class="ico">↗</span> Investimentos</button>
+  <button data-page="parcelamentos"><span class="ico">▤</span> Parcelamentos</button>
+  <button data-page="cartoes"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 10h19M6 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span> Cartões</button>
+  <button data-page="terceiros"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20M9.5 10.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM16 4.2a3.5 3.5 0 0 1 0 6.8M17 14.5a4 4 0 0 1 4 4V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Terceiros</button>
+  <button data-page="orcamento"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h17M8 16v-4M13 16V8M18 16V5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Orçamento</button>
+ </nav></div>
+ <div class="side-note"><b>🧾 Fiscal Julius está de olho!</b>“Você gastou? E quem vai pagar por isso?” Registre cada centavo e cuide do seu patrimônio.</div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">PAINEL FINANCEIRO</div><h1 id="pageTitle">Visão geral</h1></div><div class="top-right"><label class="period-label" for="selectedMonth">Competência</label><select class="period" id="selectedMonth" aria-label="Mês de referência" onchange="changeCompetence(this.value)"></select><div class="avatar">S</div></div></header>
+
+<section class="page active" id="dashboard">
+ <div id="juliusCard" class="card" style="margin-bottom:16px;padding:10px 16px;background:linear-gradient(110deg,#fff,#f1edff)"><div style="display:flex;align-items:center;gap:12px"><img id="juliusSticker" src="assets/julius-pensativo.png" alt="Fiscal Julius" style="width:64px;height:64px;object-fit:contain"><div style="flex:1;min-width:0"><div><strong>Fiscal Julius</strong> <span class="tag">Fiscalização financeira</span></div><div id="juliusMessage" style="font-size:13px;margin-top:4px">Vamos acompanhar as contas e os objetivos!</div></div></div></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Patrimônio registrado <span class="stat-icon">◈</span></div><div class="value" id="totalWealth">R$ 0,00</div><div class="sub">Reservas + investimentos</div></div>
+  <div class="card"><div class="stat-top">Reserva de emergência <span class="stat-icon">♡</span></div><div class="value" id="emergencyValue">R$ 0,00</div><div class="sub">Meta: R$ 15.000,00</div></div>
+  <div class="card"><div class="stat-top">Fundo Espanha <span class="stat-icon">✈</span></div><div class="value" id="spainValue">R$ 0,00</div><div class="sub">Seu projeto de mudança</div></div>
+  <div class="card"><div class="stat-top">Saldo do mês <span class="stat-icon">▣</span></div><div class="value" id="monthBalance">R$ 0,00</div><div class="sub">Receitas menos despesas lançadas</div></div>
+ </div>
+ <div class="grid stats five" style="margin-top:0">
+  <div class="card"><div class="stat-top">Receitas do mês <span class="stat-icon">↗</span></div><div class="value positive" id="dashRevenue">R$ 0,00</div><div class="sub">Entradas na competência selecionada</div></div>
+  <div class="card"><div class="stat-top">Despesas fixas (integral)</div><div class="value" id="dashFixed">R$ 0,00</div><div class="sub">Contas recorrentes do mês</div></div>
+  <div class="card"><div class="stat-top">Despesas variáveis</div><div class="value" id="dashVariable">R$ 0,00</div><div class="sub">Gastos registrados no mês</div></div>
+  <div class="card"><div class="stat-top">Parcelamentos (integral)</div><div class="value" id="dashInstallments">R$ 0,00</div><div class="sub">Compromissos ativos no mês</div></div>
+  <div class="card"><div class="stat-top">Total comprometido</div><div class="value" id="dashCommitted">R$ 0,00</div><div class="sub">Fixas + variáveis + parcelas</div></div>
+ </div>
+ <div class="card" style="margin-bottom:16px">
+  <div class="card-head"><h3>Despesas e recebimentos de terceiros</h3><button class="btn ghost small" onclick="navigate('terceiros')">Ver detalhes</button></div>
+  <div class="grid three">
+   <div style="display:flex;gap:24px;flex-wrap:wrap"><div><div class="stat-top">Despesas de terceiros</div><div class="value" id="dashThirdDue">R$ 0,00</div></div><div><div class="stat-top">Recebido de terceiros</div><div class="value positive" id="dashThirdReceived">R$ 0,00</div></div><div><div class="stat-top">Pendente de recebimento</div><div class="value" id="dashThirdPending">R$ 0,00</div></div></div>
+  </div>
+ </div>
+ <div class="grid two">
+  <div class="card"><div class="card-head"><h3>Movimentação mensal</h3><span class="muted" id="chartYear" style="font-size:11px">Ano 2026</span></div><div class="chart" id="monthlyChart"></div><div class="legend"><span><i class="dot" style="background:#7655d9"></i>Receitas</span><span><i class="dot" style="background:#d9d5e7"></i>Despesas</span></div></div>
+  <div class="card"><div class="card-head"><h3>Metas financeiras</h3><span class="muted" style="font-size:11px">Progresso</span></div>
+   <div class="goal"><div class="goal-line"><b>Reserva de emergência</b><span id="emergencyPct">0%</span></div><div class="track"><div class="fill green" id="emergencyBar" style="width:0%"></div></div><div class="sub" style="margin-top:6px" id="emergencyGoalText">R$ 0,00 de R$ 15.000,00</div></div>
+   <div class="goal"><div class="goal-line"><b>Fundo Espanha</b><span id="spainPct">0%</span></div><div class="track"><div class="fill gold" id="spainBar" style="width:0%"></div></div><div class="sub" style="margin-top:6px">Meta configurável na seção Reservas e metas</div></div>
+   <button class="btn secondary small" onclick="navigate('metas')">Gerenciar metas</button>
+  </div>
+ </div>
+ <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Gastos por cartão</h3><div class="actions"><label class="muted" for="dashboardCardSelect">Cartão</label><select id="dashboardCardSelect" class="pill" onchange="renderDashboardCardChart()"></select><button class="btn ghost small" onclick="navigate('cartoes')">Ver faturas completas</button></div></div><div id="dashboardCardChart" class="grid" style="gap:10px"></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Gastos por categoria</h3><button class="btn ghost small" onclick="navigate('orcamento')">Ver orçamento completo</button></div><div id="dashboardBudgetChart" class="grid" style="gap:10px"></div></div>
+ 
+ <div class="card"><div class="card-head"><h3>Últimos lançamentos</h3><button class="btn small" onclick="openModal('transaction')">+ Novo lançamento</button></div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Tipo</th><th>Valor</th><th>Observações</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="lancamentos">
+ <div class="toolbar"><h2>Receitas e despesas</h2><div class="actions"><button class="btn ghost small" onclick="exportCSV()">Exportar CSV</button><button class="btn ghost small" onclick="exportBackup()">Backup JSON</button><label class="btn ghost small" style="display:inline-flex;align-items:center">Restaurar backup<input type="file" accept="application/json" style="display:none" onchange="if(this.files[0])importBackup(this.files[0])"></label><button class="btn small" onclick="openModal('transaction')">+ Novo lançamento</button></div></div>
+ <div class="card"><div class="toolbar"><span class="muted">Histórico de movimentações</span><select class="pill" id="filterType" onchange="renderTransactions()"><option value="all">Todos os tipos</option><option value="receita">Receitas</option><option value="despesa">Despesas</option><option value="aporte">Aportes</option><option value="retirada">Retiradas</option></select></div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Tipo</th><th>Valor</th><th></th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
+</section>
+
+ 
+<section class="page" id="fixas">
+ <div class="toolbar"><h2>Despesas fixas</h2><button class="btn small" onclick="openModal('fixed')">+ Cadastrar despesa fixa</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Total das contas</div><div class="value" id="fixedGross">R$ 0,00</div><div class="sub">Valor integral das despesas ativas</div></div>
+  <div class="card"><div class="stat-top">Valor mensal considerado</div><div class="value" id="fixedShare">R$ 0,00</div><div class="sub">Valor integral considerado no orçamento</div></div>
+  <div class="card"><div class="stat-top">Contas cadastradas</div><div class="value" id="fixedCount">0</div><div class="sub">Despesas recorrentes ativas</div></div>
+  <div class="card"><div class="stat-top">Pagas no mês</div><div class="value" id="fixedPaid">R$ 0,00</div><div class="sub">Sua parte marcada como paga</div></div>
+ </div>
+ <div class="card"><div class="sub" style="margin-bottom:12px">Cadastre o valor integral e informe sua parte. Para despesas divididas igualmente, você pode preencher metade do valor no campo “Sua parte”.</div>
+ <div class="table-wrap"><table><thead><tr><th>Despesa</th><th>Categoria</th><th>Valor total</th><th>Sua parte</th><th>Vencimento</th><th>Pagamento</th><th>Status</th><th></th></tr></thead><tbody id="fixedRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="variaveis">
+ <div class="toolbar"><h2>Despesas variáveis</h2><button class="btn small" onclick="openModal('variable')">+ Registrar gasto</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Total no mês</div><div class="value" id="variableTotal">R$ 0,00</div><div class="sub">Gastos registrados no período</div></div>
+  <div class="card"><div class="stat-top">Quantidade de gastos</div><div class="value" id="variableCount">0</div><div class="sub">Lançamentos no mês</div></div>
+  <div class="card"><div class="stat-top">Maior categoria</div><div class="value" id="variableTop">—</div><div class="sub">Categoria com maior gasto</div></div>
+  <div class="card"><div class="stat-top">Média por gasto</div><div class="value" id="variableAverage">R$ 0,00</div><div class="sub">Média dos registros no mês</div></div>
+ </div>
+ <div class="card"><div class="toolbar"><span class="muted">Histórico do mês selecionado</span><button class="btn ghost small" onclick="exportVariableCSV()">Exportar gastos CSV</button></div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th>Forma de pagamento</th><th>Cartão / observações</th><th>Status</th><th></th></tr></thead><tbody id="variableRows"></tbody></table></div></div>
+</section>
+<section class="page" id="metas">
+ <div class="toolbar"><h2>Reservas e objetivos</h2><div class="actions"><button class="btn ghost small" onclick="openModal('newGoal')">+ Nova reserva</button><button class="btn small" onclick="openModal('deposit')">+ Registrar aporte</button></div></div>
+ <div class="grid two">
+  <div class="card"><div class="card-head"><h3>♡ Reserva de emergência</h3><span class="tag green">Prioridade</span></div><div class="value" id="emergencyDetail">R$ 0,00</div><div class="sub">Meta atual: <span id="emergencyTargetLabel">R$ 15.000,00</span></div><div class="track" style="margin:15px 0"><div class="fill green" id="emergencyDetailBar" style="width:0%"></div></div><div class="actions"><button class="btn small" onclick="quickDeposit('emergencia')">Adicionar aporte</button><button class="btn ghost small" onclick="editGoal('emergencia')">Editar meta</button></div></div>
+  <div class="card"><div class="card-head"><h3>✈ Fundo Espanha</h3><span class="tag">Projeto de vida</span></div><div class="value" id="spainDetail">R$ 0,00</div><div class="sub">Meta atual: <span id="spainTargetLabel">A definir</span></div><div class="track" style="margin:15px 0"><div class="fill gold" id="spainDetailBar" style="width:0%"></div></div><div class="actions"><button class="btn small" onclick="quickDeposit('espanha')">Adicionar aporte</button><button class="btn ghost small" onclick="editGoal('espanha')">Definir meta</button></div></div>
+ </div>
+ <div id="customGoals" class="grid two" style="margin-top:16px"></div>
+ <div class="card" style="margin-top:16px"><div class="card-head"><h3>Histórico de aportes</h3></div><div class="table-wrap"><table><thead><tr><th>Reserva</th><th>Data</th><th>Descrição</th><th>Valor</th><th></th></tr></thead><tbody id="goalDepositRows"></tbody></table></div></div>
+ <div class="card"><h3 style="margin-bottom:12px">Regra de consistência</h3><div class="value" style="color:var(--green)">R$ 10,00</div><div class="sub">Seu aporte mínimo mensal planejado. Registre o depósito que fizer — o sistema não movimenta dinheiro automaticamente.</div></div>
+</section>
+
+<section class="page" id="investimentos">
+ <div class="toolbar"><h2>Carteira de investimentos</h2><button class="btn small" onclick="openModal('investment')">+ Cadastrar investimento</button></div>
+ <div class="grid stats">
+  <div class="card"><div class="stat-top">Total investido</div><div class="value" id="investedTotal">R$ 0,00</div><div class="sub">Saldo informado por você</div></div>
+  <div class="card"><div class="stat-top">Aportes registrados</div><div class="value" id="investedContrib">R$ 0,00</div><div class="sub">Soma dos aportes</div></div>
+  <div class="card"><div class="stat-top">Rendimentos</div><div class="value" id="investedGain">R$ 0,00</div><div class="sub">Saldo menos aportes</div></div>
+  <div class="card"><div class="stat-top">Produtos</div><div class="value" id="investmentCount">0</div><div class="sub">Ativos cadastrados</div></div>
+ </div>
+ <div class="card"><div class="card-head"><h3>Meus investimentos</h3></div><div class="table-wrap"><table><thead><tr><th>Ativo / produto</th><th>Instituição</th><th>Tipo</th><th>Total aportado</th><th>Saldo atual</th><th></th></tr></thead><tbody id="investmentRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="parcelamentos">
+ <div class="toolbar"><h2>Controle de parcelamentos</h2><button class="btn small" onclick="openModal('installment')">+ Novo parcelamento</button></div>
+ <div class="card"><div class="sub" style="margin-bottom:12px">Cadastre o valor da parcela, quantidade restante e sua parte. O sistema estima o término se as parcelas forem mensais.</div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Parcela mensal</th><th>Restantes</th><th>Sua parte</th><th>Forma de pagamento</th><th>Cartão</th><th>Término estimado</th><th>Pagamento nesta competência</th><th>Ação</th></tr></thead><tbody id="installmentRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="cartoes">
+ <div class="toolbar"><h2>Cartões e faturas</h2><span class="tag">Competência: mês selecionado</span></div>
+ <div class="grid stats"><div class="card"><div class="stat-top">Total em faturas</div><div class="value" id="cardTotal">R$ 0,00</div><div class="sub">Compras no crédito vinculadas</div></div><div class="card"><div class="stat-top">Faturas pagas</div><div class="value positive" id="cardPaid">R$ 0,00</div><div class="sub">Na competência de vencimento</div></div><div class="card"><div class="stat-top">Faturas pendentes</div><div class="value" id="cardPending">R$ 0,00</div><div class="sub">Aguardando pagamento</div></div><div class="card"><div class="stat-top">Cartões utilizados</div><div class="value" id="cardCount">0</div><div class="sub">Dos 8 cadastrados</div></div></div>
+ <div class="card"><div class="sub" style="margin-bottom:12px">Todas as compras registradas em um mês entram na fatura da mesma competência. Fechamento e vencimento são apenas referências visuais. Marcar uma fatura como paga não cria uma segunda despesa.</div><div class="table-wrap"><table><thead><tr><th>Cartão</th><th>Fechamento</th><th>Vencimento</th><th>Fatura estimada</th><th>Status</th><th>Pagamento</th></tr></thead><tbody id="cardRows"></tbody></table></div></div>
+</section>
+<section class="page" id="terceiros">
+  <div class="toolbar"><h2>Contas de terceiros</h2><button class="btn small" onclick="openModal('thirdPayment')">+ Registrar recebimento</button></div>
+  <div class="grid stats"><div class="card"><div class="stat-top">Total devido no mês</div><div class="value" id="thirdDue">R$ 0,00</div></div><div class="card"><div class="stat-top">Total recebido</div><div class="value positive" id="thirdReceived">R$ 0,00</div></div><div class="card"><div class="stat-top">Saldo pendente</div><div class="value negative" id="thirdPending">R$ 0,00</div></div><div class="card"><div class="stat-top">Recebimentos registrados</div><div class="value" id="thirdCount">0</div></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:15px">
+   <div class="card"><div class="card-head"><h3>Renata + Adriano</h3><span class="tag">Conta conjunta</span></div><div class="sub">Devido</div><div class="value" id="thirdDueRA">R$ 0,00</div><div class="sub">Recebido</div><div class="value positive" id="thirdReceivedRA">R$ 0,00</div><div class="sub">Pendente</div><div class="value negative" id="thirdPendingRA">R$ 0,00</div></div>
+   <div class="card"><div class="card-head"><h3>Nilson</h3></div><div class="sub">Devido</div><div class="value" id="thirdDueNilson">R$ 0,00</div><div class="sub">Recebido</div><div class="value positive" id="thirdReceivedNilson">R$ 0,00</div><div class="sub">Pendente</div><div class="value negative" id="thirdPendingNilson">R$ 0,00</div></div>
+   <div class="card"><div class="card-head"><h3>Diego</h3></div><div class="sub">Devido</div><div class="value" id="thirdDueDiego">R$ 0,00</div><div class="sub">Recebido</div><div class="value positive" id="thirdReceivedDiego">R$ 0,00</div><div class="sub">Pendente</div><div class="value negative" id="thirdPendingDiego">R$ 0,00</div></div>
+  </div>
+  <div class="card"><div class="card-head"><h3>Movimentações por terceiro</h3><span class="tag">Competência selecionada</span></div><div class="actions" style="margin-bottom:12px"><select id="thirdPersonFilter" onchange="renderThirdParties()"><option value="all">Todas as pessoas</option><option>Renata + Adriano</option><option>Nilson</option><option>Diego</option></select><select id="thirdTypeFilter" onchange="renderThirdParties()"><option value="all">Despesas e receitas</option><option value="expense">Somente despesas</option><option value="income">Somente recebimentos</option></select></div><div class="table-wrap"><table><thead><tr><th>Responsável</th><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Cartão</th><th>Valor</th><th>Observação</th></tr></thead><tbody id="thirdDueRows"></tbody></table></div>
+  <h3 style="margin:18px 0 10px">Histórico de recebimentos — todos</h3><div class="table-wrap"><table><thead><tr><th>Data</th><th>Conta</th><th>Quem pagou</th><th>Valor</th><th>Observação</th><th></th></tr></thead><tbody id="thirdPaymentRows"></tbody></table></div></div>
+ </section>
+<section class="page" id="orcamento">
+ <div class="toolbar"><h2>Orçamento por categoria</h2><div class="actions"><button class="btn" onclick="openModal('newCategory')">+ Nova categoria</button><span class="tag">Limites mensais</span></div></div>
+ <div class="card"><div class="sub" style="margin-bottom:12px">Acompanhamento dos gastos registrados em lançamentos e despesas variáveis. Categorias sem movimento permanecem visíveis.</div><div class="table-wrap"><table><thead><tr><th>Categoria</th><th>Limite</th><th>Gasto no mês</th><th>Disponível</th><th>Uso</th><th>Status</th><th>Ação</th></tr></thead><tbody id="budgetRows"></tbody></table></div></div>
+</section>
+<footer>Seus dados são sincronizados com sua conta quando você está conectado à internet. Faça backups regularmente em “Exportar backup”.</footer>
+</main></div>
+
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Novo registro</h2><button class="close" onclick="closeModal()">✕</button></div><form id="modalForm" class="form-grid"></form></div></div>
+
+<div id="authGate" style="position:fixed;inset:0;z-index:9999;background:#17142d;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div style="background:white;color:#202033;border-radius:20px;padding:28px;width:min(100%,460px);box-shadow:0 20px 80px #0005">
+  <div style="font-size:12px;color:#7655d9;font-weight:800;letter-spacing:1px">MEU PATRIMÔNIO 2027</div>
+  <h2 style="margin:8px 0">Acesse seu controle financeiro</h2>
+  <p style="color:#77788d;margin-top:0">Conecte seu projeto Supabase para sincronizar seus dados entre dispositivos.</p>
+  <label style="display:block;font-weight:700;margin:14px 0 5px">Project URL (API URL)</label>
+  <input id="sbUrl" type="url" placeholder="https://seu-projeto.supabase.co" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px">
+  <label style="display:block;font-weight:700;margin:14px 0 5px">Publishable key</label>
+  <input id="sbKey" type="password" placeholder="sb_publishable_..." style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px">
+  <button id="connectBtn" class="btn" style="width:100%;margin-top:12px">Conectar projeto</button>
+  <div id="authFields" style="display:none">
+   <div style="height:1px;background:#eee;margin:18px 0"></div>
+   <label style="display:block;font-weight:700;margin:12px 0 5px">Seu e-mail</label>
+   <input id="authEmail" type="email" autocomplete="email" placeholder="voce@email.com" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px">
+   <label style="display:block;font-weight:700;margin:12px 0 5px">Sua senha</label>
+   <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:9px">
+   <div style="display:flex;gap:8px;margin-top:14px">
+    <button id="loginBtn" class="btn" style="flex:1">Entrar</button>
+    <button id="signupBtn" class="btn secondary" style="flex:1">Criar conta</button>
+   </div>
+  </div>
+  <p id="authMessage" role="status" style="font-size:13px;color:#7655d9;margin-bottom:0"></p>
+  <p style="font-size:11px;color:#888;margin-top:16px">Use somente a Publishable key. Nunca informe Secret key ou service_role.</p>
+ </div>
+</div>
+
+<script>
+const KEY='meuPatrimonio2027_v1', CONFIG_KEY='meuPatrimonioSupabaseConfig_v1';
+const CARD_CONFIG=[['Nubank',23,2],['Inter',1,7],['Havan',29,10],['ViaCred',8,15],['Renner',29,10],['PicPay',1,5],['Santander',2,15],['Mercado Pago',29,4]];
+const BUDGETS={'Transporte':300,'Custos pessoais':500,'Lazer':250,'Saúde':300,'Compras':300,'Farmácia':200,'Luz':150,'Mercado':1000,'Aluguel':1700,'Internet':269.80,'Gás':150,'Streaming':64.78,'Seguros':129.70,'Celular':90,'Investimento':600,'Reserva e Imprevistos':200,'Academia':90,'Faculdade':412.30};
+const num=v=>Math.max(0,Number(v)||0);
+let db, supabaseClient=null, currentUser=null, cloudReady=false;
+function emptyDB(){return {transactions:[],investments:[],installments:[],fixed:[],variables:[],fixedPayments:[],cardPayments:[],thirdPayments:[],budgets:{...BUDGETS},budgetChanges:[],customCategories:[],hiddenCategories:[],customGoals:[],goals:{emergencia:15000,espanha:50000}}}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY))||{};x.fixed=(x.fixed||[]).map(f=>({...f,share:num(f.amount)}));x.installments=(x.installments||[]).map(i=>({...i,totalInstallments:num(i.totalInstallments||i.remaining),firstMonth:i.firstMonth||i.startMonth,share:num(i.monthly)}));return {...emptyDB(),...x,goals:{...emptyDB().goals,...(x.goals||{}),emergencia:15000},budgets:{...BUDGETS,...(x.budgets||{})},budgetChanges:x.budgetChanges||[],customCategories:x.customCategories||[],hiddenCategories:x.hiddenCategories||[],customGoals:x.customGoals||[],fixed:x.fixed||[],variables:x.variables||[],fixedPayments:x.fixedPayments||[],cardPayments:x.cardPayments||[],thirdPayments:x.thirdPayments||[]}}catch(e){return emptyDB()}}
+db=load();
+function localSave(){localStorage.setItem(KEY,JSON.stringify(db))}
+function setAuthMessage(msg,bad=false){let el=document.getElementById('authMessage');if(el){el.textContent=msg;el.style.color=bad?'#c43d52':'#7655d9'}}
+function showAuth(show=true){document.getElementById('authGate').style.display=show?'flex':'none'}
+function save(){localSave();render();if(cloudReady&&currentUser)syncToCloud().catch(e=>setAuthMessage('Falha ao sincronizar: '+e.message,true))}
+async function syncToCloud(){const {error}=await supabaseClient.from('user_financial_data').upsert({user_id:currentUser.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;setAuthMessage('Dados sincronizados na nuvem.')}
+async function loadFromCloud(){const {data,error}=await supabaseClient.from('user_financial_data').select('data').eq('user_id',currentUser.id).maybeSingle();if(error)throw error;if(data&&data.data){db={...emptyDB(),...data.data,fixed:(data.data.fixed||[]).map(f=>({...f,share:num(f.amount)})),installments:(data.data.installments||[]).map(i=>({...i,share:num(i.monthly)})),goals:{...emptyDB().goals,...(data.data.goals||{}),emergencia:15000},budgets:{...BUDGETS,...(data.data.budgets||{})},budgetChanges:data.data.budgetChanges||[],cardPayments:data.data.cardPayments||[],thirdPayments:data.data.thirdPayments||[]};localSave()}else await syncToCloud();render()}
+async function connectProject(){const url=document.getElementById('sbUrl').value.trim(),key=document.getElementById('sbKey').value.trim();if(!url||!key){setAuthMessage('Preencha a API URL e a Publishable key.',true);return}try{supabaseClient=window.supabase.createClient(url,key);localStorage.setItem(CONFIG_KEY,JSON.stringify({url,key}));document.getElementById('authFields').style.display='block';setAuthMessage('Projeto conectado. Entre ou crie sua conta.')}catch(e){setAuthMessage('Confira a URL e a Publishable key.',true)}}
+async function authenticate(mode){if(!supabaseClient){setAuthMessage('Conecte primeiro o projeto Supabase.',true);return}const email=document.getElementById('authEmail').value.trim(),password=document.getElementById('authPassword').value;if(!email||!password){setAuthMessage('Informe e-mail e senha.',true);return}try{let result=mode==='signup'?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(mode==='signup'&&!result.data.session){setAuthMessage('Conta criada! Confirme o e-mail recebido e depois entre.');return}currentUser=result.data.user;if(!currentUser)throw new Error('Usuário não identificado.');cloudReady=true;await loadFromCloud();showAuth(false)}catch(e){setAuthMessage(e.message||'Erro ao autenticar.',true)}}
+async function initializeCloud(){try{const cfg=JSON.parse(localStorage.getItem(CONFIG_KEY)||'null');if(cfg){document.getElementById('sbUrl').value=cfg.url;document.getElementById('sbKey').value=cfg.key;supabaseClient=window.supabase.createClient(cfg.url,cfg.key);document.getElementById('authFields').style.display='block';const {data}=await supabaseClient.auth.getSession();if(data.session){currentUser=data.session.user;cloudReady=true;await loadFromCloud();showAuth(false);return}}}catch(e){setAuthMessage('Sessão não recuperada. Entre novamente.',true)}showAuth(true)}
+document.getElementById('connectBtn').addEventListener('click',connectProject);
+document.getElementById('loginBtn').addEventListener('click',()=>authenticate('login'));
+document.getElementById('signupBtn').addEventListener('click',()=>authenticate('signup'));
+const brl=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dateNow=()=>new Date().toISOString().slice(0,10);
+function navigate(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));if(!window.__juliusTimer)window.__juliusTimer=setInterval(()=>{if(document.getElementById('dashboard')?.classList.contains('active'))updateJulius()},15000);
+document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('pageTitle').textContent=({dashboard:'Visão geral',lancamentos:'Lançamentos',fixas:'Despesas fixas',variaveis:'Despesas variáveis',metas:'Reservas e metas',investimentos:'Investimentos',parcelamentos:'Parcelamentos',cartoes:'Cartões e faturas',terceiros:'Contas de terceiros',orcamento:'Orçamento por categoria'})[page];}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+function sumGoal(k){return db.transactions.filter(t=>t.kind==='aporte'&&t.goal===k).reduce((s,t)=>s+num(t.amount),0)-db.transactions.filter(t=>t.kind==='retirada'&&t.goal===k).reduce((s,t)=>s+num(t.amount),0)}
+function wealth(){return sumGoal('emergencia')+sumGoal('espanha')+db.investments.reduce((s,x)=>s+num(x.balance),0)} 
+function renderCustomGoals(){
+ let list=document.getElementById('customGoals');if(!list)return;
+ list.innerHTML=(db.customGoals||[]).map(g=>{let v=sumGoal(g.id),target=num(g.target),pct=target?Math.min(100,v/target*100):0;return `<div class="card"><div class="card-head"><h3>♡ ${esc(g.name)}</h3><span class="tag">${esc(g.note||'Objetivo')}</span></div><div class="value">${brl(v)}</div><div class="sub">Meta: ${target?brl(target):'A definir'}</div><div class="track" style="margin:14px 0"><div class="fill green" style="width:${pct}%"></div></div><div class="actions"><button class="btn small" onclick="quickDeposit('${g.id}')">Adicionar aporte</button><button class="btn ghost small" onclick="editCustomGoal('${g.id}')">Editar reserva</button></div></div>`}).join('');
+ let rows=db.transactions.filter(t=>(t.kind==='aporte'||t.kind==='retirada')&&(t.goal==='emergencia'||t.goal==='espanha'||(db.customGoals||[]).some(g=>g.id===t.goal))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ document.getElementById('goalDepositRows').innerHTML=rows.map(t=>`<tr><td>${esc(t.goal==='emergencia'?'Reserva de emergência':t.goal==='espanha'?'Fundo Espanha':db.customGoals.find(g=>g.id===t.goal)?.name||'Reserva')}</td><td>${fmtDate(t.date)}</td><td>${esc(t.description||typeName(t.kind))}</td><td>${brl(t.amount)}</td><td><div class="actions"><button class="btn ghost small" onclick="openModal('transaction',{id:'${t.id}'})">Editar</button><button class="btn danger small" onclick="removeItem('transactions','${t.id}')">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Nenhum aporte registrado.</td></tr>';
+}
+function editCustomGoal(id){let g=(db.customGoals||[]).find(x=>x.id===id);if(!g)return;let name=prompt('Nome da reserva:',g.name);if(name===null)return;let target=prompt('Meta em reais (0 para sem meta):',g.target||0);if(target===null)return;g.name=name.trim()||g.name;g.target=num(target);save()}
+
+function selectedMonth(){return document.getElementById('selectedMonth')?.value||'2027-01'}
+const COMPETENCE_KEY='meuPatrimonioCompetence_v1';
+function populateCompetence(){
+ const el=document.getElementById('selectedMonth'); if(!el)return;
+ const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+ let html='';
+ for(let year=2026;year<=2035;year++) for(let m=1;m<=12;m++){
+  const value=year+'-'+String(m).padStart(2,'0');
+  html+=`<option value="${value}">${months[m-1]} de ${year}</option>`;
+ }
+ el.innerHTML=html;
+ const saved=localStorage.getItem(COMPETENCE_KEY)||'2026-12';
+ el.value=saved;
+ if(el.selectedIndex<0)el.value='2026-12';
+}
+function changeCompetence(value){
+ localStorage.setItem(COMPETENCE_KEY,value);
+ render();
+}
+function monthSum(kind){let m=selectedMonth();return db.transactions.filter(t=>t.date?.slice(0,7)===m&&t.kind===kind).reduce((s,t)=>s+num(t.amount),0)}
+function fixedSum(){return db.fixed.filter(x=>x.active!==false).reduce((s,x)=>s+num(x.amount),0)}
+function variableSum(){let m=selectedMonth();return db.variables.filter(x=>x.date?.slice(0,7)===m).reduce((s,x)=>s+num(x.amount),0)}
+function installmentSum(){let m=selectedMonth();return db.installments.filter(x=>{let start=x.startMonth||'2027-01';let diff=(Number(m.slice(0,4))-Number(start.slice(0,4)))*12+Number(m.slice(5,7))-Number(start.slice(5,7));return diff>=0&&diff<num(x.remaining)}).reduce((s,x)=>s+num(x.share),0)}
+function fixedPaymentFor(x,month=selectedMonth()){return db.fixedPayments.find(p=>p.month===month&&p.fixedId===x.id)}
+function isFixedPaid(x){return fixedPaymentFor(x)?.status==='paid'}
+
+function render(){let e=sumGoal('emergencia'),s=sumGoal('espanha'),targetE=num(db.goals.emergencia)||4500,targetS=num(db.goals.espanha);
+ document.getElementById('totalWealth').textContent=brl(wealth());document.getElementById('emergencyValue').textContent=brl(e);document.getElementById('spainValue').textContent=brl(s);const revenue=monthSum('receita'), transactionExpenses=monthSum('despesa'), fixed=fixedSum(),variable=variableSum(),parts=installmentSum(),committed=fixed+variable+parts;
+ document.getElementById('dashRevenue').textContent=brl(revenue);
+ document.getElementById('monthBalance').textContent=brl(revenue-transactionExpenses-committed);
+ document.getElementById('dashFixed').textContent=brl(fixed);document.getElementById('dashVariable').textContent=brl(variable);document.getElementById('dashInstallments').textContent=brl(parts);document.getElementById('dashCommitted').textContent=brl(committed);
+ const ep=Math.min(100,e/targetE*100),sp=targetS?Math.min(100,s/targetS*100):0;
+ document.getElementById('emergencyPct').textContent=ep.toFixed(1).replace('.',',')+'%';document.getElementById('emergencyBar').style.width=ep+'%';document.getElementById('emergencyGoalText').textContent=brl(e)+' de '+brl(targetE);
+ document.getElementById('spainPct').textContent=targetS?sp.toFixed(1).replace('.',',')+'%':'Sem meta';document.getElementById('spainBar').style.width=sp+'%';
+ document.getElementById('emergencyDetail').textContent=brl(e);document.getElementById('spainDetail').textContent=brl(s);document.getElementById('emergencyTargetLabel').textContent=brl(targetE);document.getElementById('spainTargetLabel').textContent=targetS?brl(targetS):'A definir';document.getElementById('emergencyDetailBar').style.width=ep+'%';document.getElementById('spainDetailBar').style.width=sp+'%';
+ renderTransactions();renderCustomGoals();renderInvestments();renderInstallments();renderFixed();renderVariables();renderChart();renderCards();renderDashboardBudgetChart();renderDashboardCardChart();renderThirdParties();renderBudget();updateJulius();
+}
+function typeName(k){return ({receita:'Receita',despesa:'Despesa',aporte:'Aporte',retirada:'Retirada'})[k]||k}
+function renderTransactions(){let rows=[...db.transactions].sort((a,b)=>b.date.localeCompare(a.date));let filter=document.getElementById('filterType')?.value||'all';let list=rows.filter(t=>filter==='all'||t.kind===filter);
+ let html=list.map(t=>`<tr><td><strong>${esc(t.description)}</strong></td><td>${esc(t.category||'—')}</td><td>${fmtDate(t.date)}</td><td><span class="tag ${t.kind==='receita'||t.kind==='aporte'?'green':t.kind==='despesa'?'red':''}">${typeName(t.kind)}</span></td><td>${brl(t.amount)}</td><td><div class="actions"><button class="btn ghost small" onclick="openModal('transaction',{id:'${t.id}'})">Editar</button><button class="btn danger small" onclick="removeItem('transactions','${t.id}')">Excluir</button></div></td></tr>`).join('');
+ document.getElementById('transactionRows').innerHTML=html||'<tr><td colspan="6" class="empty">Nenhum lançamento ainda. Comece registrando uma receita, despesa ou aporte.</td></tr>';
+ let m=selectedMonth();
+ let recent=[
+  ...db.transactions.filter(t=>t.date?.slice(0,7)===m).map(t=>({...t,source:'transaction'})),
+  ...db.variables.filter(x=>x.date?.slice(0,7)===m).map(x=>({...x,kind:'despesa',source:'variable'}))
+ ].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ document.getElementById('recentRows').innerHTML=recent.slice(0,5).map(t=>{
+  const label=t.source==='variable'?'Despesa variável':typeName(t.kind);
+  const cls=(t.kind==='receita'||t.kind==='aporte')?'green':t.kind==='despesa'?'red':'';
+  return `<tr><td><strong>${esc(t.description)}</strong></td><td>${esc(t.category||'—')}</td><td>${fmtDate(t.date)}</td><td><span class="tag ${cls}">${label}</span></td><td>${brl(t.amount)}</td><td>${esc(t.note||'—')}</td></tr>`;
+ }).join('')||'<tr><td colspan="6" class="empty">Nenhum lançamento nesta competência.</td></tr>';
+}
+function renderInvestments(){let total=db.investments.reduce((s,x)=>s+num(x.balance),0),contrib=db.investments.reduce((s,x)=>s+num(x.contributed),0);document.getElementById('investedTotal').textContent=brl(total);document.getElementById('investedContrib').textContent=brl(contrib);document.getElementById('investedGain').textContent=brl(total-contrib);document.getElementById('investmentCount').textContent=db.investments.length;
+ document.getElementById('investmentRows').innerHTML=db.investments.map(x=>`<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.institution)}</td><td>${esc(x.type)}</td><td>${brl(x.contributed)}</td><td>${brl(x.balance)}</td><td><div class="actions"><button class="btn ghost small" onclick="openModal('investment',{id:'${x.id}'})">Editar</button><button class="btn danger small" onclick="removeItem('investments','${x.id}')">Excluir</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Cadastre seus produtos financeiros para acompanhar a carteira.</td></tr>'}
+function renderFixed(){
+ const active=db.fixed.filter(x=>x.active!==false),gross=active.reduce((s,x)=>s+num(x.amount),0),share=active.reduce((s,x)=>s+num(x.share),0),paid=active.reduce((s,x)=>{let p=fixedPaymentFor(x);return s+(p?.status==='paid'?num(p.actualAmount):0)},0);
+ document.getElementById('fixedGross').textContent=brl(gross);document.getElementById('fixedShare').textContent=brl(share);document.getElementById('fixedCount').textContent=active.length;document.getElementById('fixedPaid').textContent=brl(paid);
+ document.getElementById('fixedRows').innerHTML=active.map(x=>{let p=fixedPaymentFor(x),status=p?.status==='paid'?`Paga · ${brl(p.actualAmount)}`:p?.status==='no-spend'?'Sem compra':'Pendente';return `<tr><td><strong>${esc(x.name)}</strong></td><td>${esc(x.category||'—')}</td><td>${brl(x.amount)}</td><td>${brl(x.share)}</td><td>Dia ${esc(x.dueDay||'—')}</td><td>${esc(x.payment||'—')}${x.card?' · '+esc(x.card):''}</td><td><span class="tag ${p?.status==='paid'?'green':p?.status==='no-spend'?'':'red'}">${status}</span>${p?.paidDate?`<br><span class="sub">${fmtDate(p.paidDate)}</span>`:''}</td><td><div class="actions"><button class="btn secondary small" onclick="confirmFixedPayment('${x.id}')">${p?.status==='paid'?'Editar valor pago':'Confirmar valor pago'}</button><button class="btn ghost small" onclick="markFixedNoSpend('${x.id}')">Sem compra</button>${p?`<button class="btn ghost small" onclick="clearFixedMonth('${x.id}')">Desfazer</button>`:''}<button class="btn ghost small" onclick="openModal('fixed',{id:'${x.id}'})">Editar</button><button class="btn danger small" onclick="removeItem('fixed','${x.id}')">Excluir</button></div></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Cadastre suas contas recorrentes para montar seu orçamento mensal.</td></tr>';
+}
+function setFixedMonth(id,record){let i=db.fixedPayments.findIndex(p=>p.month===selectedMonth()&&p.fixedId===id);if(i>=0)db.fixedPayments[i]={...db.fixedPayments[i],...record};else db.fixedPayments.push({month:selectedMonth(),fixedId:id,...record});save()}
+function confirmFixedPayment(id){let x=db.fixed.find(v=>v.id===id);if(!x)return;let old=fixedPaymentFor(x),raw=prompt('Qual foi o valor realmente pago? (R$)',old?.status==='paid'?String(old.actualAmount).replace('.',','):String(x.amount).replace('.',','));if(raw===null)return;let value=Number(String(raw).trim().replace(/\./g,'').replace(',','.'));if(!Number.isFinite(value)||value<0){alert('Informe um valor válido.');return}let paidDate=prompt('Data do pagamento (AAAA-MM-DD):',old?.paidDate||dateNow());if(paidDate===null)return;let note=prompt('Observação (opcional):',old?.note||'');if(note===null)return;setFixedMonth(id,{status:'paid',actualAmount:value,paidDate,note});}
+function markFixedNoSpend(id){if(!confirm('Confirmar que não houve compra/pagamento desta despesa nesta competência?'))return;setFixedMonth(id,{status:'no-spend',actualAmount:0,paidDate:null,note:'Sem compra nesta competência'});}
+function clearFixedMonth(id){if(!confirm('Desfazer a confirmação desta competência?'))return;db.fixedPayments=db.fixedPayments.filter(p=>!(p.month===selectedMonth()&&p.fixedId===id));save()}
+function renderVariables(){
+ let m=selectedMonth(),rows=[...db.variables.filter(x=>x.date?.slice(0,7)===m).map(x=>({...x,source:'variable'})),...db.transactions.filter(x=>x.kind==='despesa'&&x.date?.slice(0,7)===m).map(x=>({...x,source:'transaction',payment:x.payment||'—'}))].sort((a,b)=>(a.card||'Sem cartão').localeCompare(b.card||'Sem cartão')||(b.date||'').localeCompare(a.date||'')),total=rows.reduce((s,x)=>s+num(x.amount),0),cats={};
+ rows.forEach(x=>cats[x.category||'Outros']=(cats[x.category||'Outros']||0)+num(x.amount));
+ let top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+ document.getElementById('variableTotal').textContent=brl(total);document.getElementById('variableCount').textContent=rows.length;document.getElementById('variableTop').textContent=top?top[0]:'—';document.getElementById('variableAverage').textContent=brl(rows.length?total/rows.length:0);
+ document.getElementById('variableRows').innerHTML=rows.map(x=>{let paid=!!x.paid;return `<tr><td><strong>${esc(x.description)}</strong></td><td>${esc(x.category||'—')}</td><td>${fmtDate(x.date)}</td><td>${brl(x.amount)}</td><td>${esc(x.payment||'—')}</td><td>${esc([x.card,x.note].filter(Boolean).join(' · ')||'—')}</td><td><span class="tag ${paid?'green':'red'}">${paid?'Pago':'Pendente'}</span> <button class="btn secondary small" onclick="toggleExpensePaid('${x.source}','${x.id}')">${paid?'Desfazer':'Marcar pago'}</button></td><td><div class="actions"><button class="btn ghost small" onclick="openModal('variable',{id:'${x.id}',source:'${x.source}'})">Editar</button><button class="btn danger small" onclick="removeItem('${x.source==='transaction'?'transactions':'variables'}','${x.id}')">Excluir</button></div></td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Nenhum gasto variável registrado neste mês.</td></tr>';
+}
+function toggleExpensePaid(source,id){let bucket=source==='transaction'?'transactions':'variables',x=db[bucket].find(v=>v.id===id);if(!x)return;x.paid=!x.paid;x.paidAt=x.paid?dateNow():null;save()}
+function exportVariableCSV(){let rows=[['Data','Descrição','Categoria','Valor','Pagamento'],...db.variables.filter(x=>x.date?.slice(0,7)===selectedMonth()).map(x=>[x.date,x.description,x.category,x.amount,x.payment])];let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\\n');download('despesas-variaveis-'+selectedMonth()+'.csv','text/csv;charset=utf-8',csv)}
+function renderInstallments(){let m=selectedMonth();document.getElementById('installmentRows').innerHTML=db.installments.map(x=>{let start=x.firstMonth||x.startMonth||m,total=Math.floor(num(x.totalInstallments||x.remaining)),diff=monthDiff(start,m),current=diff>=0&&diff<total?diff+1:null,remaining=current?total-current:diff<0?total:0,last=new Date(Number(start.slice(0,4)),Number(start.slice(5,7))-1+total-1,1),payment=x.payment||'—',card=x.card||'—',isPaid=(x.paidMonths||[]).includes(m);return `<tr><td><strong>${esc(x.name)}</strong><br><span class="sub">${esc(x.note||'')}</span></td><td>${brl(x.monthly)}</td><td>${current?current+' de '+total+' · faltam '+remaining:diff<0?'Começa em '+billMonthLabel(start):'Concluído · '+total+' de '+total}</td><td>${brl(x.share||x.monthly)}</td><td>${esc(payment)}</td><td>${esc(card)}</td><td>${last.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</td><td>${current?`<span class="tag ${isPaid?'green':'red'}">${isPaid?'Paga':'Pendente'}</span>`:'—'}</td><td>${current?`<button class="btn secondary small" onclick="toggleInstallmentPaid('${x.id}')">${isPaid?'Desmarcar':'Marcar paga'}</button>`:'—'} <button class="btn ghost small" onclick="openModal('installment',{id:'${x.id}'})">Editar</button> <button class="btn danger small" onclick="removeItem('installments','${x.id}')">Excluir</button></td></tr>`}).join('')||'<tr><td colspan="9" class="empty">Nenhum parcelamento cadastrado.</td></tr>'}
+function toggleInstallmentPaid(id){let x=db.installments.find(v=>v.id===id);if(!x)return;x.paidMonths=Array.isArray(x.paidMonths)?x.paidMonths:[];let m=selectedMonth(),i=x.paidMonths.indexOf(m);if(i>=0)x.paidMonths.splice(i,1);else x.paidMonths.push(m);x.paidMonthDates=x.paidMonthDates||{};if(i>=0)delete x.paidMonthDates[m];else x.paidMonthDates[m]=dateNow();save()}
+function renderChart(){
+ const labels=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+ let max=1;
+ const year=selectedMonth().slice(0,4);
+ document.getElementById('chartYear').textContent='Ano '+year;
+ const vals=labels.map((label,i)=>{
+  const month=year+'-'+String(i+1).padStart(2,'0');
+  const revenue=db.transactions
+   .filter(t=>t.date?.slice(0,7)===month&&t.kind==='receita')
+   .reduce((sum,t)=>sum+num(t.amount),0);
+  const transactionExpenses=db.transactions
+   .filter(t=>t.date?.slice(0,7)===month&&t.kind==='despesa')
+   .reduce((sum,t)=>sum+num(t.amount),0);
+  const variableExpenses=db.variables
+   .filter(x=>x.date?.slice(0,7)===month)
+   .reduce((sum,x)=>sum+num(x.amount),0);
+  const fixedExpenses=db.fixed
+   .filter(x=>x.active!==false)
+   .reduce((sum,x)=>sum+num(x.share),0);
+  const installmentExpenses=db.installments.filter(x=>{
+   const startMonth=x.firstMonth||x.startMonth||'2027-01';
+   const diff=(Number(month.slice(0,4))-Number(startMonth.slice(0,4)))*12
+    +Number(month.slice(5,7))-Number(startMonth.slice(5,7));
+   return diff>=0&&diff<num(x.totalInstallments||x.remaining);
+  }).reduce((sum,x)=>sum+num(x.amount),0);
+  const expenses=transactionExpenses+variableExpenses+fixedExpenses+installmentExpenses;
+  max=Math.max(max,revenue,expenses);
+  return {label,revenue,expenses};
+ });
+ document.getElementById('monthlyChart').innerHTML=vals.map(v=>`
+  <div class="bar-wrap">
+   <div style="display:flex;align-items:end;gap:3px;height:100%;width:100%;justify-content:center">
+    <div class="bar" title="Receitas ${brl(v.revenue)}" style="height:${v.revenue/max*100}%;background:linear-gradient(#9b82ed,#7153cf)"></div>
+    <div class="bar" title="Despesas ${brl(v.expenses)}" style="height:${v.expenses/max*100}%;background:#d9d5e7"></div>
+   </div>
+   <span class="bar-label">${v.label}</span>
+  </div>`).join('');
+}
+function allCategories(){return [...new Set([...Object.keys(BUDGETS),...Object.keys(db?.budgets||{}),...(db?.customCategories||[])])].filter(x=>!(db?.hiddenCategories||[]).includes(x))}
+function categoryOptions(){return allCategories().map(x=>`<option>${esc(x)}</option>`).join('')+'<option>Outros</option>'}
+function paymentOptions(){return '<option value="Pix">Pix</option><option value="Boleto">Boleto</option><option value="Crédito">Crédito</option><option value="Débito">Débito</option><option value="Dinheiro">Dinheiro</option>'}
+function cardOptions(){return '<option value="">Não se aplica</option>'+CARD_CONFIG.map(x=>`<option>${x[0]}</option>`).join('')}
+function personOptions(){return '<option value="">Não se aplica</option><option>Renata + Adriano</option><option>Nilson</option><option>Diego</option>'}
+function thirdGroup(person){return ['Renata','Adriano','Renata / Adriano','Renata + Adriano'].includes((person||'').trim())?'Renata + Adriano':(person||'').trim()}
+function dueMonth(date,close){let [y,m,d]=date.split('-').map(Number);if(d>close){m++;if(m>12){m=1;y++}}return y+'-'+String(m).padStart(2,'0')}
+function billMonthLabel(m){let [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
+function monthDiff(a,b){let [ay,am]=a.split('-').map(Number),[by,bm]=b.split('-').map(Number);return (by-ay)*12+bm-am}
+function cardBillRows(){let m=selectedMonth(),out=[];CARD_CONFIG.forEach(([name,close,due])=>{let total=0;const add=(date,amount,card)=>{if(card===name&&date?.slice(0,7)===m)total+=num(amount)};db.variables.forEach(x=>add(x.date,x.amount,x.card));db.fixed.forEach(x=>{if(x.active!==false)add(m+'-'+String(x.dueDay||1).padStart(2,'0'),x.amount,x.card)});db.transactions.filter(x=>x.kind==='despesa').forEach(x=>add(x.date,x.amount,x.card));db.installments.forEach(x=>{if(x.card===name){let start=x.firstMonth||x.startMonth||m,totalParts=Math.floor(num(x.totalInstallments||x.remaining)),diff=monthDiff(start,m);if(diff>=0&&diff<totalParts)total+=num(x.monthly)}});if(total>0||db.cardPayments.some(x=>x.card===name&&x.month===m))out.push({name,close,due,total,paid:db.cardPayments.some(x=>x.card===name&&x.month===m)})});return out}
+function toggleCardPaid(card){let m=selectedMonth(),i=db.cardPayments.findIndex(x=>x.card===card&&x.month===m),mark=i<0;if(i>=0)db.cardPayments.splice(i,1);else db.cardPayments.push({card,month:m,paidAt:dateNow()});if(mark){[...db.variables,...db.transactions.filter(x=>x.kind==='despesa')].forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===m&&!x.person){x.paid=true;x.paidAt=dateNow()}})}else{[...db.variables,...db.transactions.filter(x=>x.kind==='despesa')].forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===m&&!x.person){x.paid=false;x.paidAt=null}})}save()}
+function cardTotalForMonth(card,month){
+ let total=0;
+ db.variables.forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===month)total+=num(x.amount)});
+ db.transactions.filter(x=>x.kind==='despesa').forEach(x=>{if(x.card===card&&x.date?.slice(0,7)===month)total+=num(x.amount)});
+ db.fixed.forEach(x=>{if(x.active!==false&&x.card===card)total+=num(x.amount)});
+ db.installments.forEach(x=>{if(x.card===card){let start=x.firstMonth||x.startMonth||month,diff=monthDiff(start,month),parts=Math.floor(num(x.totalInstallments||x.remaining));if(diff>=0&&diff<parts)total+=num(x.monthly)}});
+ return total;
+}
+function monthLabelShort(month){let [y,m]=month.split('-').map(Number);return ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][m-1]+'/'+String(y).slice(-2)}
+function renderDashboardCardChart(){
+ let select=document.getElementById('dashboardCardSelect'),el=document.getElementById('dashboardCardChart');if(!el||!select)return;
+ let names=CARD_CONFIG.map(x=>x[0]),current=select.value;
+ select.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ if(names.includes(current))select.value=current;else select.value=names[0]||'';
+ let card=select.value;if(!card){el.innerHTML='<div class="empty">Cadastre um cartão para visualizar os gastos.</div>';return}
+ let end=selectedMonth(),months=[];
+ for(let i=11;i>=0;i--){let [yy,mm]=end.split('-').map(Number),d=new Date(yy,mm-1-i,1);months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))}
+ let values=months.map(m=>cardTotalForMonth(card,m)),max=Math.max(1,...values),w=760,h=245,left=42,right=18,top=18,bottom=44,step=(w-left-right)/(months.length-1),y=v=>top+(1-v/max)*(h-top-bottom);
+ let points=values.map((v,i)=>`${left+i*step},${y(v)}`).join(' ');
+ let dots=values.map((v,i)=>`<circle cx="${left+i*step}" cy="${y(v)}" r="4" fill="#197da0"><title>${months[i]}: ${brl(v)}</title></circle><text x="${left+i*step}" y="${h-14}" font-size="10" text-anchor="middle" fill="#65747b">${monthLabelShort(months[i])}</text>`).join('');
+ let total=values.reduce((a,b)=>a+b,0),avg=total/12,last=values[11];
+ el.innerHTML=`<div style="display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 8px"><div><div class="stat-top">Gasto na competência</div><strong>${brl(last)}</strong></div><div><div class="stat-top">Total dos últimos 12 meses</div><strong>${brl(total)}</strong></div><div><div class="stat-top">Média mensal</div><strong>${brl(avg)}</strong></div></div><div class="sub">Histórico de ${esc(card)} · 12 meses até ${esc(end)}</div><svg viewBox="0 0 ${w} 160" width="100%" style="max-height:160px;display:block" role="img" aria-label="Gastos mensais do cartão ${esc(card)} nos últimos 12 meses"><line x1="${left}" y1="126" x2="${w-right}" y2="126" stroke="#d9e0e3"/><polyline points="${values.map((v,i)=>`${left+i*step},${18+(1-v/max)*92}`).join(' ')}" fill="none" stroke="#197da0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${values.map((v,i)=>`<circle cx="${left+i*step}" cy="${18+(1-v/max)*92}" r="3" fill="#197da0"><title>${months[i]}: ${brl(v)}</title></circle><text x="${left+i*step}" y="148" font-size="10" text-anchor="middle" fill="#65747b">${monthLabelShort(months[i])}</text>`).join('')}</svg>`;
+}
+function renderDashboardBudgetChart(){
+ let el=document.getElementById('dashboardBudgetChart');if(!el)return;
+ let rows=allCategories().map(c=>({c,limit:budgetFor(c),spent:budgetSpent(c)})).filter(x=>x.limit>0||x.spent>0).sort((a,b)=>b.spent-a.spent).slice(0,10);
+ if(!rows.length){el.innerHTML='<div class="empty">Sem dados de orçamento nesta competência.</div>';return}
+ let max=Math.max(1,...rows.flatMap(x=>[x.limit,x.spent])),w=700,h=250,left=42,right=14,top=12,bottom=40,step=rows.length>1?(w-left-right)/(rows.length-1):0;
+ let y=v=>top+(1-v/max)*(h-top-bottom),p1=rows.map((x,i)=>`${left+i*step},${y(x.limit)}`).join(' '),p2=rows.map((x,i)=>`${left+i*step},${y(x.spent)}`).join(' ');
+ let labels=rows.map((x,i)=>`<text x="${left+i*step}" y="${h-12}" font-size="10" text-anchor="middle" fill="#65747b">${esc(x.c.length>11?x.c.slice(0,10)+'…':x.c)}</text>`).join('');
+ let dots=rows.map((x,i)=>`<circle cx="${left+i*step}" cy="${y(x.limit)}" r="3.5" fill="#23845c"><title>${esc(x.c)} orçamento ${brl(x.limit)}</title></circle><circle cx="${left+i*step}" cy="${y(x.spent)}" r="3.5" fill="#197da0"><title>${esc(x.c)} gasto ${brl(x.spent)}</title></circle>`).join('');
+ el.innerHTML=`<div class="sub">Comparação das 10 categorias com maior gasto · competência selecionada</div><svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Orçamento e gasto real por categoria"><line x1="${left}" y1="${h-bottom}" x2="${w-right}" y2="${h-bottom}" stroke="#d9e0e3"/><polyline points="${p1}" fill="none" stroke="#23845c" stroke-width="3" stroke-linecap="round"/><polyline points="${p2}" fill="none" stroke="#197da0" stroke-width="3" stroke-linecap="round"/>${dots}${labels}</svg><div class="legend"><span><i class="dot" style="background:#23845c"></i>Orçamento</span><span><i class="dot" style="background:#197da0"></i>Gasto real</span></div>`;
+}
+
+function renderCards(){let rows=cardBillRows(),total=rows.reduce((s,x)=>s+x.total,0),paid=rows.filter(x=>x.paid).reduce((s,x)=>s+x.total,0);document.getElementById('cardTotal').textContent=brl(total);document.getElementById('cardPaid').textContent=brl(paid);document.getElementById('cardPending').textContent=brl(total-paid);document.getElementById('cardCount').textContent=rows.length;document.getElementById('cardRows').innerHTML=rows.map(x=>{let items=cardMonthItems(x.name);return `<tr><td><button class="btn secondary small" onclick="toggleCardHistory('${x.name}')">${esc(x.name)} ▾</button></td><td>Dia ${x.close}</td><td>Dia ${x.due}</td><td>${brl(x.total)}</td><td><span class="tag ${x.paid?'green':'red'}">${x.paid?'Paga':'Pendente'}</span></td><td><button class="btn secondary small" onclick="toggleCardPaid('${x.name}')">${x.paid?'Desmarcar':'Marcar paga'}</button></td></tr><tr id="card-history-${x.name.replace(/[^a-z0-9]/gi,'')}" style="display:none"><td colspan="6"><div class="card" style="margin:8px 0"><strong>Compras vinculadas — ${esc(x.name)}</strong><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Data/competência</th><th>Categoria</th><th>Parcela</th><th>Valor</th><th>Status</th></tr></thead><tbody>${items.map(it=>`<tr><td>${esc(it.description)}</td><td>${esc(it.dateLabel)}</td><td>${esc(it.category||'—')}</td><td>${esc(it.installment||'—')}</td><td>${brl(it.amount)}</td><td><span class="tag ${it.paid?'green':'red'}">${it.paid?'Pago':'Pendente'}</span></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhuma compra detalhada nesta competência.</td></tr>'}</tbody></table></div></div></td></tr>`}).join('')||'<tr><td colspan="6" class="empty">Nenhuma compra no crédito vinculada a cartões nesta competência.</td></tr>'}
+function cardMonthItems(card){let m=selectedMonth(),out=[];db.variables.filter(x=>x.card===card&&x.date?.slice(0,7)===m).forEach(x=>out.push({description:x.description,dateLabel:fmtDate(x.date),category:x.category,amount:num(x.amount),paid:!!x.paid}));db.transactions.filter(x=>x.kind==='despesa'&&x.card===card&&x.date?.slice(0,7)===m).forEach(x=>out.push({description:x.description,dateLabel:fmtDate(x.date),category:x.category,amount:num(x.amount),paid:!!x.paid}));db.fixed.filter(x=>x.active!==false&&x.card===card).forEach(x=>out.push({description:x.name,dateLabel:'Mensal · '+m,category:x.category,amount:(fixedPaymentFor(x)?.status==='paid'?num(fixedPaymentFor(x).actualAmount):num(x.amount)),paid:isFixedPaid(x)}));db.installments.filter(x=>x.card===card).forEach(x=>{let start=x.firstMonth||x.startMonth||m,diff=monthDiff(start,m),totalParts=Math.floor(num(x.totalInstallments||x.remaining));if(diff>=0&&diff<totalParts)out.push({description:x.name,dateLabel:m,category:'Parcelamento',installment:(diff+1)+'/'+totalParts,amount:num(x.monthly),paid:!!(x.paidMonths||[]).includes(m)})});return out}
+function toggleCardHistory(card){let id='card-history-'+card.replace(/[^a-z0-9]/gi,'');let el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'table-row':'none'}
+function thirdDueItems(){let m=selectedMonth(),out=[];db.variables.filter(x=>x.date?.slice(0,7)===m&&x.person).forEach(x=>out.push({person:thirdGroup(x.person),description:x.description,category:x.category,amount:num(x.amount),note:x.note||'',card:x.card||'—'}));db.fixed.filter(x=>x.person&&x.active!==false).forEach(x=>out.push({person:thirdGroup(x.person),description:x.name,category:x.category,amount:num(x.amount),note:x.note||'',card:x.card||'—'}));db.transactions.filter(x=>x.kind==='despesa'&&x.date?.slice(0,7)===m&&x.person).forEach(x=>out.push({person:thirdGroup(x.person),description:x.description,category:x.category,amount:num(x.amount),note:x.note||'',card:x.card||'—'}));db.installments.forEach(x=>{if(x.person){let start=x.startMonth||m,[yy,mm]=start.split('-').map(Number),[cy,cm]=m.split('-').map(Number),diff=(cy-yy)*12+cm-mm;if(diff>=0&&diff<num(x.remaining))out.push({person:thirdGroup(x.person),description:x.name+' (parcela)',category:'Parcelamento',amount:num(x.monthly),note:x.note||'',card:x.card||'—'})}});return out}
+function renderThirdParties(){let items=thirdDueItems(),payments=db.thirdPayments.filter(x=>x.date?.slice(0,7)===selectedMonth()),groups=['Renata + Adriano','Nilson','Diego'];let due=items.reduce((s,x)=>s+x.amount,0),received=payments.reduce((s,x)=>s+num(x.amount),0);document.getElementById('thirdDue').textContent=brl(due);document.getElementById('thirdReceived').textContent=brl(received);document.getElementById('thirdPending').textContent=brl(Math.max(0,due-received));document.getElementById('thirdCount').textContent=payments.length;document.getElementById('dashThirdDue').textContent=brl(due);document.getElementById('dashThirdReceived').textContent=brl(received);document.getElementById('dashThirdPending').textContent=brl(Math.max(0,due-received));
+ groups.forEach((g,i)=>{let key=i===0?'RA':i===1?'Nilson':'Diego',d=items.filter(x=>x.person===g).reduce((s,x)=>s+x.amount,0),r=payments.filter(x=>thirdGroup(x.account||x.payer)===g).reduce((s,x)=>s+num(x.amount),0);document.getElementById('thirdDue'+key).textContent=brl(d);document.getElementById('thirdReceived'+key).textContent=brl(r);document.getElementById('thirdPending'+key).textContent=brl(Math.max(0,d-r))});
+ let pf=document.getElementById('thirdPersonFilter')?.value||'all',tf=document.getElementById('thirdTypeFilter')?.value||'all';let shownItems=items.filter(x=>pf==='all'||x.person===pf),shownPayments=payments.filter(x=>pf==='all'||thirdGroup(x.account||x.payer)===pf);let dueRows=shownItems.filter(x=>tf!=='income'),payRows=shownPayments.filter(x=>tf!=='expense');document.getElementById('thirdDueRows').innerHTML=[...dueRows.map(x=>`<tr><td><strong>${esc(x.person||'—')}</strong></td><td>Despesa</td><td>${esc(x.description)}</td><td>${esc(x.category||'—')}</td><td>${esc(x.card||'—')}</td><td>${brl(x.amount)}</td><td>${esc(x.note)}</td></tr>`),...payRows.map(x=>`<tr><td><strong>${esc(thirdGroup(x.account||x.payer))}</strong></td><td>Recebimento</td><td>Recebido de ${esc(x.payer||'—')}</td><td>—</td><td>—</td><td>${brl(x.amount)}</td><td>${esc(x.note||'')}</td></tr>`)].join('')||'<tr><td colspan="7" class="empty">Nenhuma movimentação para este filtro.</td></tr>';
+ document.getElementById('thirdPaymentRows').innerHTML=payments.map(x=>`<tr><td>${fmtDate(x.date)}</td><td>${esc(x.account||thirdGroup(x.payer))}</td><td>${esc(x.payer)}</td><td>${brl(x.amount)}</td><td>${esc(x.note||'')}</td><td><button class="btn danger small" onclick="removeItem('thirdPayments','${x.id}')">Excluir</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Nenhum recebimento registrado nesta competência.</td></tr>'}
+function budgetFor(cat,month=selectedMonth()){let value=cat==='Aluguel'&&month>='2027-01'?1900:num(db.budgets?.[cat]??BUDGETS[cat]);let changes=(db.budgetChanges||[]).filter(x=>x.category===cat&&x.fromMonth<=month).sort((a,b)=>a.fromMonth.localeCompare(b.fromMonth));if(changes.length)value=num(changes[changes.length-1].amount);return value}
+function saveBudgetChange(category,amount,fromMonth){db.budgetChanges=db.budgetChanges||[];db.budgetChanges=db.budgetChanges.filter(x=>!(x.category===category&&x.fromMonth===fromMonth));db.budgetChanges.push({id:crypto.randomUUID(),category,amount:num(amount),fromMonth,createdAt:dateNow()});save()}
+function editBudget(category){openModal('budget',{category})}
+function budgetSpent(cat){let m=selectedMonth();return db.variables.filter(x=>x.date?.slice(0,7)===m&&x.category===cat).reduce((s,x)=>s+num(x.amount),0)+db.transactions.filter(x=>x.kind==='despesa'&&x.date?.slice(0,7)===m&&x.category===cat).reduce((s,x)=>s+num(x.amount),0)+db.fixed.filter(x=>x.active!==false&&x.category===cat).reduce((s,x)=>s+num(x.amount),0)+db.installments.filter(x=>x.category===cat).reduce((s,x)=>s+num(x.monthly),0)}
+function renderBudget(){let m=selectedMonth();document.getElementById('budgetRows').innerHTML=allCategories().map(cat=>{let limit=budgetFor(cat,m),spent=budgetSpent(cat),left=limit-spent,pct=limit?spent/limit*100:0;return `<tr><td><strong>${cat}</strong></td><td>${brl(limit)}</td><td>${brl(spent)}</td><td class="${left<0?'negative':'positive'}">${brl(left)}</td><td><div class="track" style="width:100px"><div class="fill ${pct>100?'':'green'}" style="width:${Math.min(100,pct)}%;background:${pct>100?'var(--red)':''}"></div></div><span class="sub">${pct.toFixed(0)}%</span></td><td><span class="tag ${pct>100?'red':pct>=85?'':'green'}">${pct>100?'Ultrapassado':pct>=85?'Atenção':'Dentro do limite'}</span></td><td><button class="btn ghost small" onclick="editBudget('${cat}')">Editar limite</button> <button class="btn ghost small" onclick="openModal('renameCategory',{category:'${cat}'})">Renomear</button></td></tr>`}).join('');let top=allCategories().map(cat=>({cat,spent:budgetSpent(cat),limit:budgetFor(cat,m)})).filter(x=>x.spent>0).sort((a,b)=>b.spent-a.spent).slice(0,6);document.getElementById('dashboardBudgetChart').innerHTML=top.map(x=>{let pct=x.limit?x.spent/x.limit*100:0,visual=Math.min(200,pct)/2;return `<div class=\"dash-metric\"><div class=\"goal-line\"><b>${x.cat}</b><span class=\"dash-metric-value\">${brl(x.spent)} / ${brl(x.limit)} <span class=\"tag ${pct>100?'red':pct>=85?'':'green'}\">${pct>100?'+'+(pct-100).toFixed(0)+'% acima':pct.toFixed(0)+'% usado'}</span></span></div><div class=\"dash-track budget-track\"><div class=\"dash-fill\" style=\"width:${visual}%;background:${pct>100?'var(--red)':pct>=85?'var(--gold)':'var(--green)'}\"></div><span class=\"budget-marker\" title=\"Limite do orçamento: 100%\"></span></div><div class=\"dash-foot\">${pct>100?'Ultrapassou o limite em '+brl(x.spent-x.limit):'Restam '+brl(x.limit-x.spent)+' do orçamento'}</div></div>`}).join('')||'<div class="empty">Ainda não há gastos categorizados nesta competência.</div>'}
+function updateJulius(){
+ let m=selectedMonth(),rows=allCategories().map(c=>({c,p:budgetSpent(c),l:budgetFor(c,m)}));
+ let over=rows.filter(x=>x.l>0&&x.p>x.l).sort((a,b)=>(b.p-b.l)-(a.p-a.l))[0];
+ let near=rows.filter(x=>x.l>0&&x.p/x.l>=.85&&x.p<=x.l).sort((a,b)=>b.p/b.l-a.p/a.l)[0];
+ let unpaidFixed=db.fixed.filter(x=>x.active!==false&&!isFixedPaid(x)).length;
+ let unpaidParts=db.installments.filter(x=>{let st=x.firstMonth||x.startMonth||m,d=monthDiff(st,m),n=num(x.totalInstallments||x.remaining);return d>=0&&d<n&&!(x.paidMonths||[]).includes(m)}).length;
+ let pendingCards=cardBillRows().filter(x=>!x.paid).length;
+ let thirdDue=thirdDueItems().reduce((a,x)=>a+x.amount,0),thirdReceived=db.thirdPayments.filter(x=>x.date?.slice(0,7)===m).reduce((a,x)=>a+num(x.amount),0);
+ let e=sumGoal('emergencia'),target=num(db.goals.emergencia)||15000,choices=[];
+ if(over)choices.push({img:'assets/julius-alerta.png',msg:`Atenção: ${over.c} ultrapassou o orçamento em ${brl(over.p-over.l)}. Vamos ajustar o ritmo?`});
+ if(unpaidFixed)choices.push({img:'assets/julius-pensativo.png',msg:`Tem ${unpaidFixed} despesa(s) fixa(s) aguardando confirmação ou pagamento. Vamos conferir?`});
+ if(unpaidParts)choices.push({img:'assets/julius-alerta.png',msg:`Ainda há ${unpaidParts} parcela(s) pendente(s) nesta competência. Não deixe passar!`});
+ if(pendingCards)choices.push({img:'assets/julius-pensativo.png',msg:`Tem ${pendingCards} fatura(s) de cartão pendente(s). Organizar agora evita surpresa depois.`});
+ if(near)choices.push({img:'assets/julius-pensativo.png',msg:`Olho em ${near.c}: ${Math.round(near.p/near.l*100)}% do orçamento já foi utilizado.`});
+ if(thirdDue>thirdReceived)choices.push({img:'assets/julius-pensativo.png',msg:`Há ${brl(thirdDue-thirdReceived)} em despesas de terceiros ainda sem recebimento correspondente. Vamos acompanhar!`});
+ if(e>=target&&target>0)choices.push({img:'assets/julius-comemorando.png',msg:'Reserva de emergência atingiu a meta! Que conquista incrível. Continue assim!'});
+ if(!choices.length)choices.push({img:'assets/julius-ok.png',msg:'Tudo caminhando bem! Estamos cuidando das contas, dos objetivos e do nosso futuro.'});
+ let idx=window.__juliusIndex=(window.__juliusIndex||0)%choices.length,chosen=choices[idx];window.__juliusIndex=(idx+1)%choices.length;
+ document.getElementById('juliusMessage').textContent=chosen.msg;
+ let sticker=document.getElementById('juliusSticker');if(sticker)sticker.src=chosen.img;
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(d){if(!d)return'—';let [y,m,day]=d.split('-');return `${day}/${m}/${y}`}
+function removeItem(bucket,id){if(confirm('Excluir este registro?')){db[bucket]=db[bucket].filter(x=>x.id!==id);save()}}
+function openModal(type,extra={}){let form=document.getElementById('modalForm'),title=document.getElementById('modalTitle');let fields='';
+ const field=(label,name,kind='text',required=true,opts='')=>`<div class="field"><label>${label}</label>${kind==='select'?`<select name="${name}" ${required?'required':''}>${opts}</select>`:`<input name="${name}" type="${kind}" ${required?'required':''} ${kind==='number'?'min="0" step="0.01"':''}></div>`}`;
+ if(type==='newGoal'){title.textContent='Criar nova reserva';fields=field('Nome da reserva','name')+field('Meta (R$)','target','number',false)+field('Descrição','note','text',false)+`<div class="full actions"><button class="btn" type="submit">Criar reserva</button></div>`}
+ if(type==='newCategory'){title.textContent='Criar categoria';fields=field('Nome da categoria','category')+field('Limite mensal (R$)','amount','number')+field('Válido a partir de qual mês?','fromMonth','month')+`<div class="full actions"><button class="btn" type="submit">Criar categoria</button></div>`}
+ if(type==='renameCategory'){title.textContent='Renomear categoria';fields=field('Nome atual','oldCategory')+field('Novo nome','newCategory')+`<div class="full sub">Os lançamentos e limites históricos serão atualizados para o novo nome.</div><div class="full actions"><button class="btn" type="submit">Salvar nome</button></div>`}
+ if(type==='budget'){title.textContent='Atualizar limite do orçamento';let cat=extra.category;fields=`<div class="field"><label>Categoria</label><input name="category" value="${esc(cat)}" readonly></div>`+field('Novo limite mensal (R$)','amount','number')+field('Válido a partir de qual mês?','fromMonth','month')+`<div class="full sub">Os meses anteriores permanecerão com o limite antigo. A alteração será aplicada somente a partir da competência escolhida.</div><div class="full actions"><button class="btn" type="submit">Salvar novo limite</button></div>`}
+ if(type==='fixed'){let existing=extra.id?db.fixed.find(x=>x.id===extra.id):null;title.textContent=existing?'Editar despesa fixa':'Cadastrar despesa fixa';fields=field('Nome da despesa','name')+field('Categoria','category','select',true,categoryOptions())+field('Valor total (R$)','amount','number')+field('Valor considerado no orçamento (R$)','share','number')+field('Dia do vencimento','dueDay','number')+field('Forma de pagamento','payment','select',true,paymentOptions())+field('Cartão (se crédito)','card','select',false,cardOptions())+field('Responsável pelo reembolso','person','select',false,personOptions())+field('Observações','note','text',false)+`<div class="full actions"><button class="btn" type="submit">Salvar despesa fixa</button></div>`}
+ if(type==='variable'){let bucket=extra.source==='transaction'?'transactions':'variables',existing=extra.id?db[bucket].find(x=>x.id===extra.id):null;title.textContent=existing?'Editar despesa variável':'Registrar despesa variável';fields=field('Descrição','description')+field('Valor (R$)','amount','number')+field('Categoria','category','select',true,categoryOptions())+field('Data','date','date')+field('Forma de pagamento','payment','select',true,paymentOptions())+field('Cartão (se crédito)','card','select',false,cardOptions())+field('Responsável pelo reembolso','person','select',false,personOptions())+field('Observações','note','text',false)+`<div class="full actions"><button class="btn" type="submit">${existing?'Salvar alterações':'Salvar gasto'}</button></div>`}
+ if(type==='transaction'){let existing=extra.id?db.transactions.find(x=>x.id===extra.id):null;title.textContent=existing?'Editar lançamento':'Novo lançamento';fields=field('Descrição','description')+field('Valor (R$)','amount','number')+field('Tipo','kind','select',true,'<option value="despesa">Despesa</option><option value="receita">Receita</option><option value="aporte">Aporte</option><option value="retirada">Retirada</option>')+field('Categoria','category','select',false,categoryOptions())+field('Data','date','date')+field('Forma de pagamento','payment','select',false,paymentOptions())+field('Cartão (se crédito)','card','select',false,cardOptions())+field('Responsável pelo reembolso','person','select',false,personOptions())+field('Observações','note','text',false)+field('Objetivo (para aporte/retirada)','goal','select',false,'<option value="emergencia">Reserva de emergência</option><option value="espanha">Fundo Espanha</option>')+(existing&&existing.kind==='receita'?field('Novo valor válido a partir de (mês)','effectiveMonth','month'): '')+`<div class="full sub">Ao editar uma receita, o novo valor poderá valer a partir do mês escolhido, preservando os meses anteriores.</div><div class="full actions"><button class="btn" type="submit">Salvar lançamento</button></div>`}
+ if(type==='deposit'){title.textContent='Registrar aporte';let goalOpts='<option value="emergencia">Reserva de emergência</option><option value="espanha">Fundo Espanha</option>'+((db.customGoals||[]).map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join(''));fields=field('Objetivo','goal','select',true,goalOpts)+field('Valor (R$)','amount','number')+field('Data','date','date')+field('Descrição','description', 'text',false)+`<div class="full actions"><button class="btn" type="submit">Registrar aporte</button></div>`}
+ if(type==='thirdPayment'){title.textContent='Registrar recebimento de terceiro';fields=field('Conta responsável','account','select',true,'<option>Renata + Adriano</option><option>Nilson</option><option>Diego</option>')+field('Quem pagou','payer','select',true,'<option>Renata</option><option>Adriano</option><option>Nilson</option><option>Diego</option>')+field('Valor recebido (R$)','amount','number')+field('Data do recebimento','date','date')+field('Observações','note','text',false)+`<div class="full actions"><button class="btn" type="submit">Registrar recebimento</button></div>`}
+ if(type==='investment'){let existing=extra.id?db.investments.find(x=>x.id===extra.id):null;title.textContent=existing?'Editar investimento':'Cadastrar investimento';fields=field('Nome do ativo/produto','name')+field('Instituição','institution')+field('Tipo','type','select',true,'<option>CDB</option><option>Tesouro Selic</option><option>Renda fixa</option><option>Fundo</option><option>Ação</option><option>ETF</option><option>Outro</option>')+field('Total aportado (R$)','contributed','number')+field('Saldo atual (R$)','balance','number')+`<div class="full actions"><button class="btn" type="submit">Salvar investimento</button></div>`}
+ if(type==='installment'){let existing=extra.id?db.installments.find(x=>x.id===extra.id):null;title.textContent=existing?'Editar parcelamento':'Novo parcelamento';fields=field('Descrição da compra','name')+field('Valor total da compra (R$)','totalAmount','number')+field('Quantidade total de parcelas','totalInstallments','number')+field('Competência da primeira parcela','firstMonth','month')+field('Forma de pagamento','payment','select',true,paymentOptions())+field('Cartão (se crédito)','card','select',false,cardOptions())+field('Responsável pelo reembolso','person','select',false,personOptions())+field('Observação','note','text',false)+`<div class="full actions"><button class="btn" type="submit">Salvar parcelamento</button></div>`}
+ form.innerHTML=fields;form.querySelectorAll('input[name=date]').forEach(x=>x.value=dateNow());if(type==='transaction'&&extra.id){let existing=db.transactions.find(x=>x.id===extra.id);if(existing)Object.entries(existing).forEach(([k,v])=>{let el=form.elements.namedItem(k);if(el&&v!==null&&v!==undefined)el.value=v});let em=form.elements.namedItem('effectiveMonth');if(em)em.value=(existing.date||dateNow()).slice(0,7)}if(type==='investment'&&extra.id){let existing=db.investments.find(x=>x.id===extra.id);if(existing)Object.entries(existing).forEach(([k,v])=>{let el=form.elements.namedItem(k);if(el&&v!==null&&v!==undefined)el.value=v})}if(type==='installment'&&extra.id){let existing=db.installments.find(x=>x.id===extra.id);if(existing){let vals={...existing,totalAmount:existing.totalAmount??num(existing.monthly)*num(existing.totalInstallments),firstMonth:existing.firstMonth||existing.startMonth};Object.entries(vals).forEach(([k,v])=>{let el=form.elements.namedItem(k);if(el&&v!==null&&v!==undefined)el.value=v})}}if(type==='variable'&&extra.id){let bucket=extra.source==='transaction'?'transactions':'variables',existing=db[bucket].find(x=>x.id===extra.id);if(existing)Object.entries(existing).forEach(([k,v])=>{let el=form.elements.namedItem(k);if(el&&v!==null&&v!==undefined)el.value=v});}if(type==='fixed'){let existing=extra.id?db.fixed.find(x=>x.id===extra.id):null,cat=form.querySelector('[name=category]'),share=form.querySelector('[name=share]');if(existing){Object.entries(existing).forEach(([k,v])=>{let el=form.elements.namedItem(k);if(el&&v!==null&&v!==undefined)el.value=v});}else if(cat&&share){share.value=budgetFor(cat.value,selectedMonth()).toFixed(2);}if(cat&&share)cat.addEventListener('change',()=>{if(!existing)share.value=budgetFor(cat.value,selectedMonth()).toFixed(2)});}if(type==='newCategory'){form.querySelector('[name=fromMonth]').value=selectedMonth()}if(type==='renameCategory'){form.querySelector('[name=oldCategory]').value=extra.category||''}if(type==='budget'){form.querySelector('[name=amount]').value=budgetFor(extra.category,selectedMonth()).toFixed(2);form.querySelector('[name=fromMonth]').value=selectedMonth();}form.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(form).entries());d.id=crypto.randomUUID();if(type==='newGoal'){let name=(d.name||'').trim();if(!name){alert('Informe o nome da reserva.');return}db.customGoals=db.customGoals||[];db.customGoals.push({id:crypto.randomUUID(),name,target:num(d.target),note:d.note||'Objetivo'});closeModal();save();return}
+ if(type==='newCategory'){let cat=(d.category||'').trim();if(!cat||allCategories().some(x=>x.toLowerCase()===cat.toLowerCase())){alert('Informe um nome novo para a categoria.');return}db.customCategories=db.customCategories||[];db.customCategories.push(cat);db.budgets[cat]=num(d.amount);saveBudgetChange(cat,d.amount,d.fromMonth||selectedMonth());closeModal();return}
+ if(type==='renameCategory'){let old=(d.oldCategory||'').trim(),neu=(d.newCategory||'').trim();if(!neu||allCategories().some(x=>x.toLowerCase()===neu.toLowerCase())){alert('Informe um nome novo que ainda não exista.');return}db.customCategories=(db.customCategories||[]).map(x=>x===old?neu:x);db.hiddenCategories=db.hiddenCategories||[];if(Object.keys(BUDGETS).includes(old)&&!db.hiddenCategories.includes(old))db.hiddenCategories.push(old);if(Object.prototype.hasOwnProperty.call(db.budgets,old)){db.budgets[neu]=db.budgets[old];delete db.budgets[old]}db.budgetChanges=(db.budgetChanges||[]).map(x=>x.category===old?{...x,category:neu}:x);['transactions','variables','fixed','installments'].forEach(k=>(db[k]||[]).forEach(x=>{if(x.category===old)x.category=neu}));save();closeModal();return}
+ if(type==='budget'){saveBudgetChange(d.category,d.amount,d.fromMonth||selectedMonth());closeModal();return}if(type==='fixed'){d.amount=num(d.amount);d.share=num(d.share);d.dueDay=Math.min(31,Math.max(1,Math.floor(num(d.dueDay))));if(extra.id){let idx=db.fixed.findIndex(x=>x.id===extra.id);if(idx>=0)db.fixed[idx]={...db.fixed[idx],...d,id:extra.id,active:db.fixed[idx].active!==false};}else{d.active=true;db.fixed.push(d)}}
+ if(type==='variable'){d.amount=num(d.amount);if(!d.date)d.date=dateNow();let bucket=extra.source==='transaction'?'transactions':'variables';if(extra.id){let idx=db[bucket].findIndex(x=>x.id===extra.id);if(idx>=0)db[bucket][idx]={...db[bucket][idx],...d,id:extra.id};}else db.variables.push(d)}
+ if(type==='transaction'){d.amount=num(d.amount);if(!d.date)d.date=dateNow();let old=extra.id?db.transactions.find(x=>x.id===extra.id):null;if(old){let effective=d.kind==='receita'?(d.effectiveMonth||d.date.slice(0,7)):null;let oldName=old.description;Object.assign(old,d);old.id=extra.id;delete old.effectiveMonth;if(old.kind==='receita'&&effective){db.transactions.filter(t=>t.id!==old.id&&t.kind==='receita'&&t.description===oldName&&t.date?.slice(0,7)>=effective).forEach(t=>{t.amount=d.amount;t.description=d.description;t.category=d.category})}}else db.transactions.push(d);delete d.effectiveMonth}if(type==='deposit'){db.transactions.push({id:d.id,description:d.description||'Aporte',amount:num(d.amount),kind:'aporte',goal:d.goal,date:d.date||dateNow(),category:'Reserva'})}if(type==='investment'){d.contributed=num(d.contributed);d.balance=num(d.balance);let idx=db.investments.findIndex(x=>x.id===extra.id);if(idx>=0)db.investments[idx]={...db.investments[idx],...d,id:extra.id};else db.investments.push(d)}if(type==='installment'){d.totalAmount=num(d.totalAmount);d.totalInstallments=Math.max(1,Math.floor(num(d.totalInstallments)));d.monthly=Math.round((d.totalAmount/d.totalInstallments)*100)/100;d.remaining=d.totalInstallments;d.share=d.monthly;d.firstMonth=d.firstMonth||selectedMonth();d.startMonth=d.firstMonth;let idx=db.installments.findIndex(x=>x.id===extra.id);if(idx>=0)db.installments[idx]={...db.installments[idx],...d,id:extra.id,paidMonths:db.installments[idx].paidMonths||[],paidMonthDates:db.installments[idx].paidMonthDates||{}};else db.installments.push(d)}if(type==='thirdPayment'){d.id=d.id||crypto.randomUUID();d.amount=num(d.amount);d.date=d.date||dateNow();db.thirdPayments.push(d)}closeModal();save()};document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function quickDeposit(goal){openModal('deposit',{goal})}
+function editGoal(k){let label=k==='emergencia'?'meta da reserva':'meta do Fundo Espanha';let v=prompt('Informe a '+label+' em reais:',db.goals[k]||'');if(v!==null){db.goals[k]=num(v);save()}}
+function exportCSV(){let rows=[['Data','Descrição','Tipo','Categoria','Valor','Objetivo'],...db.transactions.map(t=>[t.date,t.description,t.kind,t.category,t.amount,t.goal||''])];let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(';')).join('\n');download('meu-patrimonio-lancamentos.csv','text/csv;charset=utf-8',csv)}
+function download(name,type,content){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',content],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function backup(){download('backup-meu-patrimonio.json','application/json',JSON.stringify(db,null,2))}
+function importBackup(file){let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.transactions||!x.investments||!x.installments)throw 0;db=x;save();alert('Backup restaurado!')}catch(e){alert('Arquivo de backup inválido.')}};r.readAsText(file)}
+// Backup and import are exposed for future cloud migration and manual portability.
+window.exportBackup=backup;window.importBackup=importBackup;
+populateCompetence();render();initializeCloud();
+</script>
+</body></html>
